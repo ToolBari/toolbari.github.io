@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apparel Quality Inspection Tool — Inspect Garments and Score Quality | ToolBari</title>
+<meta name="description" content="Inspect garments with a structured checklist covering stitching, seams, fabric, zips, buttons and measurements, with pass and fail scoring and a printable defect report.">
+<link rel="canonical" href="https://toolbari.github.io/tools/apparel-quality-inspection-tool.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Apparel Quality Inspection Tool — Inspect Garments and Score Quality">
+<meta property="og:description" content="Inspect garments with a structured checklist covering stitching, seams, fabric, zips, buttons and measurements, with pass and fail scoring and a printable defect report.">
+<meta property="og:url" content="https://toolbari.github.io/tools/apparel-quality-inspection-tool.html">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f6f7fb;color:#1e293b;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.brand{font-weight:800;font-size:15px;letter-spacing:.4px}
+.brand a{text-decoration:none}
+.brand .t{color:#0b7a4b}.brand .b{color:#ff9f2e}
+h1{font-size:28px;line-height:1.3;margin:14px 0 10px}
+.answer{background:#e8f7ef;border:1px solid #bfe6cf;border-radius:12px;padding:14px 16px;font-size:16.5px;margin:14px 0}
+.cta{display:inline-block;background:#0b7a4b;color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;text-decoration:none;margin:10px 0 4px}
+h2{font-size:21px;margin:26px 0 8px}
+ol,ul{margin:8px 0 8px 22px}
+li{margin:5px 0}
+.faq{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin:10px 0}
+.faq h3{font-size:16.5px;margin-bottom:4px}
+.note{font-size:14px;color:#64748b}
+.links a{color:#0b7a4b}
+footer{margin-top:36px;font-size:13.5px;color:#64748b}
+body{background:linear-gradient(160deg,#e0e7ff,#fce7f3 48%,#d1fae5) fixed}
+h1{text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.answer,.faq,.calc{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);box-shadow:0 12px 26px rgba(30,41,59,.12),inset 0 1px 0 #fff;border-color:rgba(255,255,255,.85)}
+.cta{box-shadow:0 10px 20px rgba(11,122,75,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(11,122,75,.3)}
+.calc{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:14px 0}
+.calc label{display:block;font-weight:600;margin:10px 0 4px;font-size:14.5px}
+.calc input,.calc select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff}
+.calc .out{font-size:19px;font-weight:700;margin-top:14px}
+.calc .steps{font-size:15px;color:#334155;margin-top:6px;white-space:pre-line}
+.warn{background:rgba(255,251,235,.9);border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+code{background:#eef2ff;padding:1px 5px;border-radius:5px}
+</style><style>
+.calc button{min-height:72px;min-width:72px;padding:14px 22px;font-size:17px;font-weight:700;border-radius:12px;border:1px solid #0b7a4b;background:#0b7a4b;color:#fff;cursor:pointer;width:100%;margin-top:12px}
+.calc input,.calc select,.calc textarea{min-height:72px}
+.calc textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff;font-family:inherit}
+.calc .rowbtn{width:auto;margin-right:8px}
+.calc table{border-collapse:collapse;width:100%;margin:10px 0}
+.calc th,.calc td{border:1px solid #cbd5e1;padding:8px;text-align:left;font-size:15px}
+.calc .scroll{overflow-x:auto}
+.calc .fieldrow{display:flex;gap:10px;flex-wrap:wrap}
+.calc .fieldrow>div{flex:1;min-width:140px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><a href="https://toolbari.github.io/"><span class="t">Tool</span><span class="b">Bari</span></a></div>
+<h1>Apparel Quality Inspection Tool</h1>
+<p class="answer">This tool inspects a garment area by area — stitching, seams, fabric, zips, buttons and measurements — and scores it. Mark each area pass or fail, log any defects you find, and the tool gives a score out of 100 with a pass, rework or reject verdict and a report you can copy.</p>
+<!-- TB-AD-BLOCK -->
+<div class="calc">
+<label for="p5-garment">Garment name or style (for the report)</label>
+<input id="p5-garment" type="text" value="Sample garment">
+<label for="p5-stitching">Stitching — even, straight, no skipped stitches</label>
+<select id="p5-stitching"><option value="pass">Pass</option><option value="fail">Fail</option><option value="na">Not checked</option></select>
+<label for="p5-seams">Seams — neat, finished, no fraying or puckering</label>
+<select id="p5-seams"><option value="pass">Pass</option><option value="fail">Fail</option><option value="na">Not checked</option></select>
+<label for="p5-fabric">Fabric — no holes, stains, pulls or colour faults</label>
+<select id="p5-fabric"><option value="pass">Pass</option><option value="fail">Fail</option><option value="na">Not checked</option></select>
+<label for="p5-zips">Zips — run smoothly, teeth even, puller secure</label>
+<select id="p5-zips"><option value="pass">Pass</option><option value="fail">Fail</option><option value="na">Not checked</option></select>
+<label for="p5-buttons">Buttons — secure, matched, no cracks or loose threads</label>
+<select id="p5-buttons"><option value="pass">Pass</option><option value="fail">Fail</option><option value="na">Not checked</option></select>
+<label for="p5-measure">Measurements — match the spec sheet within tolerance</label>
+<select id="p5-measure"><option value="pass">Pass</option><option value="fail">Fail</option><option value="na">Not checked</option></select>
+<label for="p5-defect">Add a defect to the log (for example, loose button on left cuff)</label>
+<input id="p5-defect" type="text" value="">
+<button id="p5-add" type="button">Add defect</button>
+<button id="p5-run" type="button">Score inspection</button>
+<div class="out" id="p5-out" aria-live="polite"></div>
+<div class="steps" id="p5-defects"></div>
+<button id="p5-copy" type="button">Copy inspection report</button>
+<button id="p5-clear" type="button">Clear defect log</button>
+</div>
+<h2>What this tool does</h2>
+<p>A quality inspection is a structured look at a garment before it is sold, shipped or accepted. Instead of a quick glance, the inspector checks six areas in order: the stitching, the seams, the fabric, the zips, the buttons and the measurements. Each area is marked pass or fail, and every defect is written down. At the end, the tool turns those marks into a score and a verdict.</p>
+<p>The six areas cover the faults that matter most. Stitching covers skipped stitches, uneven stitch length and loose threads. Seams cover fraying, puckering and unfinished edges. Fabric covers holes, stains, pulls and colour faults. Zips cover smooth running, even teeth and a secure puller. Buttons cover loose, cracked or mismatched buttons. Measurements cover whether the garment matches its size spec sheet within tolerance.</p>
+<p>This page inspects one garment at a time and produces a report for that garment. It does not set a quality standard for a whole factory, and it does not replace a professional inspection for a large order. It gives a small maker, a buyer or a shop a clear, repeatable way to check a garment and to prove what was found.</p>
+<h2>How to use it on your phone or computer</h2>
+<p>First, type the garment name or style into the top box, so the report says which garment it covers. Then work through the six areas in order, marking each one Pass, Fail or Not checked. Be honest: marking an area pass when you did not look at it hides a fault, and marking it fail when it is fine wastes time. Use Not checked only for areas that do not apply — a garment with no zips, for example.</p>
+<p>When you find a defect, type it into the defect box and press Add defect. Write it plainly, with the place and the fault: loose button on left cuff, stain on front panel, skipped stitches on the side seam. Each defect is numbered and kept in the log below the score button. The log is saved on your device, so it is still there if you leave the page and come back.</p>
+<p>Press Score inspection to see the result. The score is the number of areas passed out of the number checked, as a percentage. The verdict follows a simple rule: no failures means pass, one or two failures means rework, three or more means reject. The Copy inspection report button copies the whole report as plain text — garment, score, verdict and every defect — ready to paste into a message or a document.</p>
+<p>Use Clear defect log when you start a new garment, so the old defects do not carry over. The checklist marks themselves are not saved, so set them fresh for each garment. That is deliberate: each inspection should start clean, with nothing carried over from the last one.</p>
+<h2>Worked example: inspecting a shirt</h2>
+<p>Take a shirt fresh from the maker. You check the stitching first: the seams are straight, the stitch length is even and there are no skipped stitches, so stitching passes. The seams are finished and neat, with no fraying or puckering, so seams pass. The fabric is clean, with no holes, stains or pulls, so fabric passes.</p>
+<p>Then you try the zip on the pocket: it runs smoothly, the teeth are even and the puller is secure, so zips pass. The buttons are all secure and matched, with no cracks, so buttons pass. Finally you measure the chest against the spec sheet: the spec says 100 centimetres with a tolerance of 1, and the shirt measures 101, so measurements pass. Six areas checked, six passed, score 100, verdict pass.</p>
+<p>Now change one thing. Suppose the left cuff has a loose button. You mark buttons as fail and add the defect to the log: loose button on left cuff. Five areas pass and one fails, so the score is 83 and the verdict is rework — fix the button and inspect again. The report lists the defect plainly, so the maker knows exactly what to fix instead of guessing.</p>
+<p>Suppose instead the shirt also has a stain on the front and a skipped stitch on the side seam. Three failures out of six gives a score of 50 and a verdict of reject. A reject does not mean the shirt is thrown away — it means the garment needs more than a quick fix, and the buyer should decide whether to accept it, send it back or have it remade.</p>
+<h2>Common mistakes when inspecting garments</h2>
+<p>The most common mistake is inspecting in bad light. A stain, a colour fault or a skipped stitch is easy to miss under a dim bulb or in a shadow. Inspect in bright, even daylight or under a good white light, and turn the garment over so you see the inside as well as the outside. Many faults hide on the inside: unfinished seams, loose threads and missed stitches.</p>
+<p>The second mistake is checking the garment on a hanger instead of flat. Measurements change when a garment hangs, because the fabric stretches under its own weight. Lay the garment flat on a table to measure it, and compare the numbers with the size spec sheet. A chest that measures right on the table and wrong on the hanger is a measuring mistake, not a garment fault.</p>
+<p>The third mistake is writing vague defects. A note that says bad stitching tells the maker nothing. A note that says skipped stitches on the left side seam, 10 centimetres from the hem, tells them exactly where to look. Write the place, the fault and, if it helps, the size of the problem. Good defect notes save a round of questions.</p>
+<p>The fourth mistake is inspecting only the outside. Zips, buttons and seams all have an inside, and the inside is where unfinished edges and loose threads live. Turn cuffs inside out, open the garment fully, and check the lining if there is one. A garment that looks fine outside and falls apart inside is still a faulty garment.</p>
+<h2>What the score means and what it does not</h2>
+<p>The score is a simple percentage: areas passed divided by areas checked, times one hundred. It is a quick way to compare garments, not a scientific measurement. A score of 100 means nothing failed in the areas you checked. A score of 83 means one area failed. A score of 50 means half the areas failed. The score only covers what you checked — areas marked not checked do not count for or against the garment.</p>
+<p>The verdict is the tool's own rule, not an industry standard. Pass means no defects were found in the areas checked. Rework means one or two areas failed and the garment can probably be fixed. Reject means three or more areas failed and the garment needs a bigger decision. Different buyers use different thresholds, and you should agree yours with the maker before inspection starts, not after a failure.</p>
+<p>The score does not measure how the garment will wear. A garment can pass inspection and still fade, shrink or wear out quickly if the fabric is poor. It also does not measure fit on a real person. Inspection checks the garment as made; fit needs a fitting. Use the score for what it is: a record of what was checked and what was found, on one garment, on one day.</p>
+<h2>Keeping inspection records</h2>
+<p>Copy the report for every garment you inspect and keep the copies together, with the date and the garment name. Over time the reports show patterns: if the same defect appears on many garments, the problem is in the making, not in one piece. If one area fails again and again — buttons, for example — that area needs attention before the next order.</p>
+<p>Share the report with the maker, not just the verdict. A maker who sees pass with no defects learns nothing. A maker who sees rework with two numbered defects — a loose button and a skipped stitch — knows exactly what to fix. Clear reports make better garments, because they turn a vague complaint into a specific job.</p>
+<p>Clear the defect log between garments so old defects do not pollute a new report. The checklist itself starts fresh each time, which is how it should be: every garment deserves its own inspection, and every inspection deserves its own honest marks.</p>
+<div class="warn">This tool scores one garment against the six areas you check. It does not set a quality standard for a factory or an order, and it does not replace a professional inspection for a large shipment. The pass, rework and reject verdicts are this tool's own simple rule, not an industry standard. Always agree your quality thresholds with the maker before inspection starts.</div>
+<h2>Questions people ask</h2>
+<div class="faq"><h3>What does the inspection score mean?</h3><p>The score is the number of areas passed out of the number checked, as a percentage. A score of 100 means nothing failed in the areas you checked. Areas marked Not checked do not count for or against the garment.</p></div>
+<div class="faq"><h3>When should a garment be rejected?</h3><p>This tool suggests reject when three or more of the six areas fail, and rework when one or two fail. These are the tool's own simple rules, not an industry standard. Agree your thresholds with the maker before inspection starts.</p></div>
+<div class="faq"><h3>What should I write in the defect log?</h3><p>Write the place and the fault in plain words, for example loose button on left cuff or stain on front panel. A specific note tells the maker exactly what to fix. Vague notes like bad stitching do not help anyone.</p></div>
+<div class="faq"><h3>Why should I measure the garment flat?</h3><p>Because a garment stretches under its own weight when it hangs, so measurements taken on a hanger are unreliable. Lay it flat on a table, measure straight across, and compare with the size spec sheet and its tolerance.</p></div>
+<div class="faq"><h3>Is the defect log saved?</h3><p>Yes, on your own device, in your browser. It is not uploaded anywhere. Press Clear defect log when you start a new garment so old defects do not carry over into the new report.</p></div>
+<div class="faq"><h3>Does a pass mean the garment is perfect?</h3><p>No. A pass means nothing failed in the areas you checked, on that day. It does not guarantee how the garment will wear, wash or fit on a real person. Inspection checks the garment as made; fit needs a fitting and wear needs time.</p></div>
+<h2>More free tools on ToolBari</h2>
+<div class="links"><a href="https://toolbari.github.io/tools/clothing-alteration-cost-calculator.html">Clothing Alteration Cost Calculator</a> · <a href="https://toolbari.github.io/tools/garment-size-specification-manager.html">Garment Size Specification Manager</a> · <a href="https://toolbari.github.io/tools/clothing-care-label-generator.html">Clothing Care Label Generator</a></div>
+<footer>© ToolBari — <a href="https://toolbari.github.io/">toolbari.github.io</a></footer>
+<!-- TB-MONETAG -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the inspection score mean?", "acceptedAnswer": {"@type": "Answer", "text": "The score is the number of areas passed out of the number checked, as a percentage. A score of 100 means nothing failed in the areas you checked. Areas marked Not checked do not count for or against the garment."}}, {"@type": "Question", "name": "When should a garment be rejected?", "acceptedAnswer": {"@type": "Answer", "text": "This tool suggests reject when three or more of the six areas fail, and rework when one or two fail. These are the tool's own simple rules, not an industry standard. Agree your thresholds with the maker before inspection starts."}}, {"@type": "Question", "name": "What should I write in the defect log?", "acceptedAnswer": {"@type": "Answer", "text": "Write the place and the fault in plain words, for example loose button on left cuff or stain on front panel. A specific note tells the maker exactly what to fix. Vague notes like bad stitching do not help anyone."}}, {"@type": "Question", "name": "Why should I measure the garment flat?", "acceptedAnswer": {"@type": "Answer", "text": "Because a garment stretches under its own weight when it hangs, so measurements taken on a hanger are unreliable. Lay it flat on a table, measure straight across, and compare with the size spec sheet and its tolerance."}}, {"@type": "Question", "name": "Is the defect log saved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on your own device, in your browser. It is not uploaded anywhere. Press Clear defect log when you start a new garment so old defects do not carry over into the new report."}}, {"@type": "Question", "name": "Does a pass mean the garment is perfect?", "acceptedAnswer": {"@type": "Answer", "text": "No. A pass means nothing failed in the areas you checked, on that day. It does not guarantee how the garment will wear, wash or fit on a real person. Inspection checks the garment as made; fit needs a fitting and wear needs time."}}]}</script>
+<script>
+window.TB = window.TB || {};
+window.TB.inspectionScore = function (results) {
+  var checked = 0, passed = 0, failed = 0;
+  var keys = ["stitching", "seams", "fabric", "zips", "buttons", "measurements"];
+  for (var i = 0; i < keys.length; i++) {
+    var v = results[keys[i]];
+    if (v === "pass") { checked++; passed++; }
+    else if (v === "fail") { checked++; failed++; }
+  }
+  var score = checked > 0 ? Math.round((passed / checked) * 100) : 0;
+  var verdict;
+  if (checked === 0) verdict = "Not scored — no areas checked yet.";
+  else if (failed === 0) verdict = "Pass — no defects found in the areas checked.";
+  else if (failed <= 2) verdict = "Rework — fix the failed areas and inspect again.";
+  else verdict = "Reject — too many failed areas for this garment.";
+  return {checked: checked, passed: passed, failed: failed, score: score, verdict: verdict};
+};
+
+function tbCopyText(text, btn) {
+  function done() {
+    var old = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(function () { btn.textContent = old; }, 2000);
+  }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); done(); });
+  } else { fallback(); done(); }
+}
+function tbVal(id, def) {
+  var el = document.getElementById(id);
+  if (!el) return def;
+  var v = parseFloat(el.value);
+  return isNaN(v) ? def : v;
+}
+function tbSel(id) {
+  var el = document.getElementById(id);
+  return el ? el.value : "";
+}
+
+(function () {
+  if (typeof document === "undefined") return;
+  var defects = [];
+  try {
+    var saved = localStorage.getItem("tb-inspection-defects");
+    if (saved) defects = JSON.parse(saved) || [];
+  } catch (e) { defects = []; }
+  function renderDefects() {
+    var el = document.getElementById("p5-defects");
+    if (defects.length === 0) { el.textContent = "Defect log: none recorded yet."; return; }
+    var lines = ["Defect log:"];
+    for (var i = 0; i < defects.length; i++) lines.push((i + 1) + ". " + defects[i]);
+    el.textContent = lines.join("\n");
+  }
+  function readResults() {
+    return {
+      stitching: tbSel("p5-stitching"), seams: tbSel("p5-seams"), fabric: tbSel("p5-fabric"),
+      zips: tbSel("p5-zips"), buttons: tbSel("p5-buttons"), measurements: tbSel("p5-measure")
+    };
+  }
+  function reportText() {
+    var name = document.getElementById("p5-garment").value || "Sample garment";
+    var r = window.TB.inspectionScore(readResults());
+    var lines = ["Apparel quality inspection report — " + name,
+      "Areas checked: " + r.checked + " | Passed: " + r.passed + " | Failed: " + r.failed + " | Score: " + r.score + " out of 100",
+      "Verdict: " + r.verdict];
+    for (var i = 0; i < defects.length; i++) lines.push("Defect " + (i + 1) + ": " + defects[i]);
+    return lines.join("\n");
+  }
+  renderDefects();
+  document.getElementById("p5-add").addEventListener("click", function () {
+    var v = document.getElementById("p5-defect").value.trim();
+    if (!v) return;
+    defects.push(v);
+    document.getElementById("p5-defect").value = "";
+    try { localStorage.setItem("tb-inspection-defects", JSON.stringify(defects)); } catch (e) {}
+    renderDefects();
+  });
+  document.getElementById("p5-run").addEventListener("click", function () {
+    var r = window.TB.inspectionScore(readResults());
+    document.getElementById("p5-out").textContent =
+      "Score: " + r.score + " out of 100 (" + r.passed + " passed, " + r.failed + " failed, " + r.checked + " checked). " + r.verdict;
+    renderDefects();
+  });
+  document.getElementById("p5-copy").addEventListener("click", function () {
+    tbCopyText(reportText(), this);
+  });
+  document.getElementById("p5-clear").addEventListener("click", function () {
+    defects = [];
+    try { localStorage.removeItem("tb-inspection-defects"); } catch (e) {}
+    renderDefects();
+  });
+})();
+
+</script>
+</div>
+</body>
+</html>

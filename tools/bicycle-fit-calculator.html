@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bicycle Fit Calculator — Find Your Frame Size and Saddle Height | ToolBari</title>
+<meta name="description" content="Find your bicycle frame size, saddle height and handlebar position from your height, inseam and riding style. Free, works on your phone, and your measurements stay on your device.">
+<link rel="canonical" href="https://toolbari.github.io/tools/bicycle-fit-calculator.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bicycle Fit Calculator — Find Your Frame Size and Saddle Height">
+<meta property="og:description" content="Find your bicycle frame size, saddle height and handlebar position from your height, inseam and riding style. Free, works on your phone, and your measurements stay on your device.">
+<meta property="og:url" content="https://toolbari.github.io/tools/bicycle-fit-calculator.html">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f6f7fb;color:#1e293b;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.brand{font-weight:800;font-size:15px;letter-spacing:.4px}
+.brand a{text-decoration:none}
+.brand .t{color:#0b7a4b}.brand .b{color:#ff9f2e}
+h1{font-size:28px;line-height:1.3;margin:14px 0 10px}
+.answer{background:#e8f7ef;border:1px solid #bfe6cf;border-radius:12px;padding:14px 16px;font-size:16.5px;margin:14px 0}
+.cta{display:inline-block;background:#0b7a4b;color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;text-decoration:none;margin:10px 0 4px}
+h2{font-size:21px;margin:26px 0 8px}
+ol,ul{margin:8px 0 8px 22px}
+li{margin:5px 0}
+.faq{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin:10px 0}
+.faq h3{font-size:16.5px;margin-bottom:4px}
+.note{font-size:14px;color:#64748b}
+.links a{color:#0b7a4b}
+footer{margin-top:36px;font-size:13.5px;color:#64748b}
+body{background:linear-gradient(160deg,#e0e7ff,#fce7f3 48%,#d1fae5) fixed}
+h1{text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.answer,.faq,.calc{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);box-shadow:0 12px 26px rgba(30,41,59,.12),inset 0 1px 0 #fff;border-color:rgba(255,255,255,.85)}
+.cta{box-shadow:0 10px 20px rgba(11,122,75,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(11,122,75,.3)}
+.calc{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:14px 0}
+.calc label{display:block;font-weight:600;margin:10px 0 4px;font-size:14.5px}
+.calc input,.calc select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff}
+.calc .out{font-size:19px;font-weight:700;margin-top:14px}
+.calc .steps{font-size:15px;color:#334155;margin-top:6px;white-space:pre-line}
+.warn{background:rgba(255,251,235,.9);border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+code{background:#eef2ff;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><a href="https://toolbari.github.io/"><span class="t">Tool</span><span class="b">Bari</span></a></div>
+<h1>Bicycle Fit Calculator</h1>
+<p class="answer">A bicycle that fits you is easier to ride, kinder to your knees and back, and faster for the same effort. This calculator turns your height, inseam and riding style into a recommended frame size, saddle height and handlebar position, and shows every formula it uses. It gives a starting point for a fit, not a professional bike fitting, and your measurements never leave your device.</p>
+<!-- TB-AD-BLOCK -->
+<div class="calc">
+
+<label for="bf-height">Your height in centimetres</label>
+<input id="bf-height" type="number" min="120" max="220" step="1" inputmode="decimal" placeholder="Example: 178" style="min-height:72px">
+<label for="bf-inseam">Your inseam in centimetres (inside leg, shoes off)</label>
+<input id="bf-inseam" type="number" min="60" max="110" step="0.5" inputmode="decimal" placeholder="Example: 84" style="min-height:72px">
+<label for="bf-style">Riding style</label>
+<select id="bf-style" style="min-height:72px">
+<option value="road">Road — drop handlebars, faster riding</option>
+<option value="hybrid">Hybrid — flat bars, mixed paths and roads</option>
+<option value="city">City — upright, short trips</option>
+<option value="mountain">Mountain — off-road trails</option>
+</select>
+<button id="bf-calc" style="min-height:72px;width:100%;padding:14px;font-size:17px;font-weight:700;background:#0b7a4b;color:#fff;border:0;border-radius:999px;cursor:pointer;margin-top:12px">Calculate my fit</button>
+<div class="out" id="bf-out" aria-live="polite"></div>
+<div class="steps" id="bf-steps"></div>
+<button id="bf-copy" style="min-height:72px;width:100%;padding:14px;font-size:17px;font-weight:700;background:#fff;color:#0b7a4b;border:2px solid #0b7a4b;border-radius:999px;cursor:pointer;margin-top:12px">Copy my fit</button>
+
+</div>
+
+<h2>What a bicycle fit is</h2>
+<p>A bicycle fit is the match between your body and the three points where you touch the bike: the saddle, the pedals and the handlebars. When those three points sit in the right places for your height and leg length, you pedal in smooth circles, your knees track straight, and your weight is shared between your hands, your seat and your feet. When they are wrong, even a good bicycle feels hard work. A saddle set too low forces your knees to bend too much at the top of each pedal stroke, which can ache after a few kilometres. A saddle set too high makes your hips rock from side to side as you reach for the pedals, which wastes energy and can sore your lower back. A frame that is too long stretches you out and puts too much weight on your hands, so your wrists and neck complain. A frame that is too short folds you up, cramps your breathing and makes the steering feel twitchy.</p>
+<p>Professional bike fitting is a skilled job. A fitter watches you ride, measures your flexibility, checks how your feet sit on the pedals and adjusts the saddle, the handlebar and the small parts that connect them. That kind of fitting is worth paying for if you ride long distances, race, or have pain that will not go away. But most riders do not need a full fitting session to get started. A few simple measurements and a handful of well-tested rules of thumb will put you close enough that a short test ride can settle the rest. That is what this calculator does. It uses your inseam, which is the most useful single measurement for bike sizing, together with your height and the kind of riding you plan to do, and it turns those numbers into a frame size, a saddle height and a handlebar position you can try.</p>
+<p>The numbers here are starting points, not orders. Bicycle makers size their frames a little differently from one another, and two frames with the same labelled size can feel different because of the angle of the seat tube or the length of the top tube. Your flexibility, your age, any old injury and how far you ride all matter too. Use the calculator to narrow the choice to one or two frame sizes, then sit on the bike, ride it around the block, and trust what your body tells you. If the numbers say one size and the test ride says another, the test ride wins.</p>
+<h2>How to measure your height and inseam</h2>
+<p>Your height is the easy one. Stand barefoot with your back flat against a wall, heels together, and look straight ahead. Put a book or a ruler flat on top of your head, mark the wall where it touches, and measure from the floor to the mark in centimetres. Most adults know their height already, but it is worth checking, because a wrong height by a few centimetres changes the reach estimate. If you usually measure in feet and inches, multiply feet by 30.48 and add inches times 2.54 to get centimetres. A height of 5 feet 10 inches, for example, is 177.8 centimetres.</p>
+<p>Your inseam matters more than your height for sizing a frame, and it is worth measuring carefully. Stand barefoot with your back against a wall and your feet about 15 centimetres apart. Hold a book or a thin hardback between your legs, spine up, pressed firmly up against your body the way a saddle would sit. Stand straight, look ahead, and have someone else measure from the floor to the top edge of the book. That distance is your inseam. Measure twice and take the average if the two numbers differ. Do this in bare feet, because shoes add height that the bike does not know about. A typical adult inseam is roughly 45 to 47 percent of total height, so if your inseam comes out far outside that range, measure again before you trust the number.</p>
+<p>Write both numbers down before you open the calculator. You will also need to pick a riding style. Road riding means drop handlebars and a lower, longer position for speed on smooth roads. Hybrid riding means flat handlebars and a more upright position for mixed paths, parks and city streets. City riding means a fully upright position for short, easy trips. Mountain riding means off-road trails, where a smaller frame gives you room to move around the bike. If you are not sure, pick the style that matches most of your riding, because the frame size changes a little with each one.</p>
+<h2>How to use this calculator</h2>
+<p>Type your height in centimetres, then your inseam in centimetres, then choose your riding style from the list. Tap the Calculate my fit button. The calculator shows four things: a recommended frame size in centimetres, the same size in inches, a saddle height measured from the centre of the bottom bracket to the top of the saddle, and a note about handlebar position. Under the results it shows the working step by step, so you can see exactly which formula produced each number and check it yourself with a pocket calculator.</p>
+<p>On a phone, the inputs are large enough to tap easily and the number keyboard appears when you tap a field. On a desktop, you can type or paste the numbers and press Enter or click the button. The Copy my fit button copies a short text summary of your results, so you can paste it into a message to a bike shop or keep it in your notes. Nothing you type is sent anywhere or saved on any server. The page runs entirely in your browser, and if you close it, your numbers are gone.</p>
+<p>Use the results in this order. First, the frame size tells you which labelled size to look for when you shop. Bicycle frames are usually sold in centimetres for road bikes and in inches or named sizes for mountain and hybrid bikes, so the calculator gives you both. Second, the saddle height tells you where to set the saddle once you have the bike. Measure from the centre of the bottom bracket, up along the seat tube, to the top of the saddle. Third, the handlebar note tells you roughly where the bars should sit relative to the saddle. Set those three things, ride for twenty minutes, and then make small changes of a few millimetres at a time until it feels right.</p>
+<h2>Worked example</h2>
+<p>Take a rider who is 178 centimetres tall with an inseam of 84 centimetres and who rides a road bike. The frame size formula for road riding is inseam times 0.67, so 84 times 0.67 gives 56.3 centimetres. The calculator rounds that to 56 centimetres, which is a common road frame size. In inches that is 56 divided by 2.54, which is 22 inches. The saddle height formula is inseam times 0.885, so 84 times 0.885 gives 74.3 centimetres from the bottom bracket to the top of the saddle. The handlebar note for road riding says the bars should sit roughly level with the saddle, or a little below it, for a comfortable sporting position.</p>
+<p>Now take the same rider on a mountain bike. The frame size factor for mountain riding is 0.59, because off-road bikes use smaller frames so the rider can move around and get behind the saddle on steep ground. So 84 times 0.59 gives 49.6 centimetres, rounded to 50 centimetres, which is about 19.7 inches. The saddle height stays the same, 74.3 centimetres, because leg length does not change with the style of bike. Only the frame and the handlebar position change. The handlebar note for mountain riding says the bars should sit roughly level with the saddle, so the rider stays centred over the bike on rough ground.</p>
+<p>Try a third case: a shorter rider, 162 centimetres tall with a 74 centimetre inseam, riding a hybrid bike. The hybrid factor is 0.66, so 74 times 0.66 gives 48.8 centimetres, rounded to 49 centimetres, about 19.3 inches. Saddle height is 74 times 0.885, which is 65.5 centimetres. The handlebar note for hybrid riding says the bars should sit about 2 to 5 centimetres above the saddle for an upright, relaxed position. Three riders, three sensible answers, all from the same two measurements.</p>
+<h2>Common mistakes</h2>
+<p>The most common mistake is buying a frame by height alone. Two people of the same height often have very different inseams, because leg length varies a lot. Height tells you roughly where your hands will reach, but inseam tells you the frame size, and the two do not always agree. Always measure your inseam and let it lead. The second mistake is measuring inseam in shoes, or measuring to the wrong place. Shoes add a centimetre or two, and measuring with your feet wide apart changes the number. Measure barefoot, feet close together, with a book pressed firmly up, and measure twice.</p>
+<p>The third mistake is setting the saddle by feel on the first ride and never checking it again. A saddle that is a centimetre too low can feel fine for ten minutes and hurt after an hour. Set it to the calculated height, ride for a full hour if you can, and only then decide whether to move it a few millimetres. Move one thing at a time. If you change the saddle height and the handlebar height on the same day, you will not know which change helped. The fourth mistake is copying a friend's setup. Your friend's saddle height belongs to your friend's legs. Even a small difference in inseam makes a real difference over a long ride.</p>
+<p>The fifth mistake is ignoring the test ride. Numbers narrow the choice, but they cannot tell you how a particular frame feels. The angle of the seat tube, the length of the stem, the width of the handlebars and the shape of the saddle all change the feel. Always ride the bike before you buy it if you can, even if it is only around the car park. Stand over the frame and check there is clearance between you and the top tube. Reach for the bars and check that your back is comfortable, not stretched flat or folded up. If a shop will not let you test ride, that tells you something about the shop.</p>
+<h2>Getting the best result from your fit</h2>
+<p>Start with the calculator, then treat the results as a first draft. Set the saddle height exactly as calculated, set the saddle level, and sit on the bike with your heel on the pedal at the bottom of the stroke. Your leg should be straight but your hip should not rock. Then put the ball of your foot on the pedal and pedal gently. Your knee should have a slight bend at the bottom. If your hips rock, lower the saddle a few millimetres. If your knee still feels cramped at the top, raise it a few millimetres. Small moves, one at a time, with a short ride between each change.</p>
+<p>Give a new position a few rides before you judge it. Your body needs time to adapt, and a position that feels strange on the first ride often feels natural by the third. Keep a note of what you changed and when, so you can go back if a change makes things worse. If you feel pain in your knees, your lower back, your neck or your hands that does not fade after a few rides, stop adjusting by guesswork and see a professional bike fitter. Pain that keeps coming back is information, not something to push through.</p>
+<p>Remember that a fit is not a one-time event. Your flexibility changes with age and with how much you ride. A new saddle, new shoes or new pedals can change the numbers by a few millimetres. Re-measure your inseam once a year, and re-check your saddle height whenever you change a part that touches your body. The calculator will still be here, and your measurements will still be yours alone.</p>
+
+<div class="warn">These are starting-point rules of thumb, not a professional bike fitting. Frame sizes vary between makers, and the formulas cannot account for your flexibility, old injuries or riding history. Always test ride before you buy, and if you have lasting pain in your knees, back, neck or hands, see a professional bike fitter instead of adjusting by guesswork.</div>
+<h2>Questions people ask</h2>
+<div class="faq">
+<h3>What does frame size actually mean?</h3>
+<p>Frame size is the length of the seat tube, usually measured in centimetres from the centre of the bottom bracket to the top of the seat tube. It is the number shops use to match a frame to a rider, and it is the starting point for every other adjustment on the bike.</p>
+</div>
+<div class="faq">
+<h3>Why does the calculator ask for inseam instead of just height?</h3>
+<p>Inseam measures your leg length directly, and leg length decides frame size and saddle height. Two people of the same height often have different inseams, so height alone can point to the wrong frame size by one or even two sizes.</p>
+</div>
+<div class="faq">
+<h3>What should I do if I fall between two frame sizes?</h3>
+<p>Choose the smaller frame. It is easier to make a small frame fit a taller rider with a longer stem or a higher saddle than to shrink a frame that is too big. A smaller frame also gives you more standover clearance, which matters most on mountain and city bikes.</p>
+</div>
+<div class="faq">
+<h3>How do I know if my saddle height is right?</h3>
+<p>With your heel on the pedal at the bottom of the stroke, your leg should be straight and your hip should stay level. With the ball of your foot on the pedal, your knee should keep a slight bend. If your hips rock as you pedal, the saddle is too high.</p>
+</div>
+<div class="faq">
+<h3>Can I use this calculator for a childs bike?</h3>
+<p>The formulas are written for adult riders and adult frame geometry, so they do not fit children well. For a child, the right test is simpler: standing over the frame, the child should have clearance above the top tube, and both feet should reach the ground when seated.</p>
+</div>
+<div class="faq">
+<h3>Does this work for electric bikes?</h3>
+<p>Yes, for the frame size and saddle height, because those depend on your body, not on the motor. Electric bikes are often heavier and ridden more upright, so pay extra attention to the handlebar note and choose the city or hybrid style if that matches how you ride.</p>
+</div>
+<h2>More free tools on ToolBari</h2>
+<div class="links"><a href="https://toolbari.github.io/tools/bike-parts-compatibility-checker.html">Bike Parts Compatibility Checker</a> · <a href="https://toolbari.github.io/tools/used-bicycle-valuation-tool.html">Used Bicycle Valuation Tool</a> · <a href="https://toolbari.github.io/tools/repairability-score-explorer.html">Repairability Score Explorer</a></div>
+<footer>© ToolBari — <a href="https://toolbari.github.io/">toolbari.github.io</a></footer>
+</div>
+<!-- TB-MONETAG -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does frame size actually mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Frame size is the length of the seat tube, usually measured in centimetres from the centre of the bottom bracket to the top of the seat tube. It is the number shops use to match a frame to a rider, and it is the starting point for every other adjustment on the bike."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator ask for inseam instead of just height?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inseam measures your leg length directly, and leg length decides frame size and saddle height. Two people of the same height often have different inseams, so height alone can point to the wrong frame size by one or even two sizes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if I fall between two frame sizes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose the smaller frame. It is easier to make a small frame fit a taller rider with a longer stem or a higher saddle than to shrink a frame that is too big. A smaller frame also gives you more standover clearance, which matters most on mountain and city bikes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know if my saddle height is right?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With your heel on the pedal at the bottom of the stroke, your leg should be straight and your hip should stay level. With the ball of your foot on the pedal, your knee should keep a slight bend. If your hips rock as you pedal, the saddle is too high."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this calculator for a childs bike?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The formulas are written for adult riders and adult frame geometry, so they do not fit children well. For a child, the right test is simpler: standing over the frame, the child should have clearance above the top tube, and both feet should reach the ground when seated."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work for electric bikes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for the frame size and saddle height, because those depend on your body, not on the motor. Electric bikes are often heavier and ridden more upright, so pay extra attention to the handlebar note and choose the city or hybrid style if that matches how you ride."
+      }
+    }
+  ]
+}
+</script>
+<script>
+
+function tbCopyText(btn, text) {
+  var original = btn.textContent;
+  function done() { btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = original; }, 2000); }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+function tbNum(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function tbStr(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+
+window.TB = window.TB || {};
+window.TB.styleFactor = function(style) {
+  if (style === "hybrid") return 0.66;
+  if (style === "city") return 0.65;
+  if (style === "mountain") return 0.59;
+  return 0.67;
+};
+window.TB.frameSizeCm = function(inseam, style) {
+  return Math.round(inseam * window.TB.styleFactor(style) * 10) / 10;
+};
+window.TB.saddleHeightCm = function(inseam) {
+  return Math.round(inseam * 0.885 * 10) / 10;
+};
+window.TB.frameInches = function(cm) {
+  return Math.round(cm / 2.54 * 10) / 10;
+};
+window.TB.handlebarNote = function(style) {
+  if (style === "hybrid") return "Handlebars about 2 to 5 cm above the saddle for a relaxed, upright position.";
+  if (style === "city") return "Handlebars about 5 to 10 cm above the saddle for a fully upright city position.";
+  if (style === "mountain") return "Handlebars roughly level with the saddle so you stay centred on rough ground.";
+  return "Handlebars roughly level with the saddle, or a little below it, for a comfortable sporting position.";
+};
+window.TB.fitText = function(height, inseam, style, frame, saddle, inches, note) {
+  return "Bicycle fit: height " + height + " cm, inseam " + inseam + " cm, style " + style +
+    ". Recommended frame " + frame + " cm (" + inches + " in), saddle height " + saddle +
+    " cm from the bottom bracket. " + note + " Starting point only, not a professional fitting.";
+};
+if (typeof document !== "undefined" && document.getElementById) {
+  document.getElementById("bf-calc").addEventListener("click", function() {
+    var height = tbNum("bf-height"), inseam = tbNum("bf-inseam"), style = tbStr("bf-style");
+    var out = document.getElementById("bf-out"), steps = document.getElementById("bf-steps");
+    if (!height || !inseam) { out.textContent = "Enter your height and inseam first."; steps.textContent = ""; return; }
+    if (inseam >= height) { out.textContent = "Check your numbers: inseam cannot be as large as height."; steps.textContent = ""; return; }
+    var frame = window.TB.frameSizeCm(inseam, style);
+    var saddle = window.TB.saddleHeightCm(inseam);
+    var inches = window.TB.frameInches(frame);
+    var note = window.TB.handlebarNote(style);
+    var f = window.TB.styleFactor(style);
+    out.textContent = "Recommended frame: " + frame + " cm (" + inches + " in). Saddle height: " + saddle + " cm from the bottom bracket. " + note;
+    steps.textContent = "Frame size = inseam " + inseam + " cm x " + f + " (" + style + ") = " + frame + " cm\n" +
+      "Frame in inches = " + frame + " cm / 2.54 = " + inches + " in\n" +
+      "Saddle height = inseam " + inseam + " cm x 0.885 = " + saddle + " cm";
+  });
+  document.getElementById("bf-copy").addEventListener("click", function() {
+    var height = tbNum("bf-height"), inseam = tbNum("bf-inseam"), style = tbStr("bf-style");
+    var btn = document.getElementById("bf-copy");
+    if (!height || !inseam) { btn.textContent = "Enter height and inseam first"; setTimeout(function(){ btn.textContent = "Copy my fit"; }, 2000); return; }
+    var frame = window.TB.frameSizeCm(inseam, style);
+    var saddle = window.TB.saddleHeightCm(inseam);
+    var inches = window.TB.frameInches(frame);
+    tbCopyText(btn, window.TB.fitText(height, inseam, style, frame, saddle, inches, window.TB.handlebarNote(style)));
+  });
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental Appointment Reminder Tool — Never Miss a Dental Visit | ToolBari</title>
+<meta name="description" content="Keep track of dental appointments in your browser: add each visit with date and time, see a countdown to the next one, and work through a pre-visit checklist. Information only — see a dentist for advice.">
+<link rel="canonical" href="https://toolbari.github.io/tools/dental-appointment-reminder-tool.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dental Appointment Reminder Tool — Never Miss a Dental Visit">
+<meta property="og:description" content="Keep track of dental appointments in your browser: add each visit with date and time, see a countdown to the next one, and work through a pre-visit checklist. Information only — see a dentist for advice.">
+<meta property="og:url" content="https://toolbari.github.io/tools/dental-appointment-reminder-tool.html">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f6f7fb;color:#1e293b;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.brand{font-weight:800;font-size:15px;letter-spacing:.4px}
+.brand a{text-decoration:none}
+.brand .t{color:#0b7a4b}.brand .b{color:#ff9f2e}
+h1{font-size:28px;line-height:1.3;margin:14px 0 10px}
+.answer{background:#e8f7ef;border:1px solid #bfe6cf;border-radius:12px;padding:14px 16px;font-size:16.5px;margin:14px 0}
+.cta{display:inline-block;background:#0b7a4b;color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;text-decoration:none;margin:10px 0 4px}
+h2{font-size:21px;margin:26px 0 8px}
+ol,ul{margin:8px 0 8px 22px}
+li{margin:5px 0}
+.faq{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin:10px 0}
+.faq h3{font-size:16.5px;margin-bottom:4px}
+.note{font-size:14px;color:#64748b}
+.links a{color:#0b7a4b}
+footer{margin-top:36px;font-size:13.5px;color:#64748b}
+body{background:linear-gradient(160deg,#e0e7ff,#fce7f3 48%,#d1fae5) fixed}
+h1{text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.answer,.faq,.calc{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);box-shadow:0 12px 26px rgba(30,41,59,.12),inset 0 1px 0 #fff;border-color:rgba(255,255,255,.85)}
+.cta{box-shadow:0 10px 20px rgba(11,122,75,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(11,122,75,.3)}
+.calc{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:14px 0}
+.calc label{display:block;font-weight:600;margin:10px 0 4px;font-size:14.5px}
+.calc input,.calc select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff}
+.calc .out{font-size:19px;font-weight:700;margin-top:14px}
+.calc .steps{font-size:15px;color:#334155;margin-top:6px;white-space:pre-line}
+.warn{background:rgba(255,251,235,.9);border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+code{background:#eef2ff;padding:1px 5px;border-radius:5px}
+</style></style><style>
+.calc button{min-height:72px;min-width:72px;padding:14px 22px;font-size:17px;font-weight:700;border-radius:12px;border:1px solid #0b7a4b;background:#0b7a4b;color:#fff;cursor:pointer;width:100%;margin-top:12px}
+.calc input,.calc select,.calc textarea{min-height:72px}
+.calc textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><a href="https://toolbari.github.io/"><span class="t">Tool</span><span class="b">Bari</span></a></div>
+<h1>Dental Appointment Reminder Tool</h1>
+<p class="answer">A missed dental appointment wastes your time and the practice's time, and a forgotten check-up can let a small problem grow. This tool keeps your appointments in one place, with the date, the time and a countdown to the next visit, plus a pre-visit checklist so you arrive prepared. Everything is stored in your browser only, never uploaded, and the information here is general only — see a dentist for advice about your own teeth.</p>
+<!-- TB-AD-BLOCK -->
+<div class="calc">
+
+<label for="da-practice">Practice or dentist name</label>
+<input id="da-practice" type="text" placeholder="For example: Riverside Dental Practice">
+<label for="da-type">Type of visit</label>
+<select id="da-type">
+<option value="Check-up">Check-up</option>
+<option value="Cleaning">Cleaning</option>
+<option value="Filling">Filling</option>
+<option value="Root canal treatment">Root canal treatment</option>
+<option value="Extraction">Extraction</option>
+<option value="Orthodontic visit">Orthodontic visit</option>
+<option value="Denture fitting">Denture fitting</option>
+<option value="Other">Other</option>
+</select>
+<label for="da-date">Date</label>
+<input id="da-date" type="date">
+<label for="da-time">Time</label>
+<input id="da-time" type="time" value="10:00">
+<label for="da-notes">Notes (whose appointment, what to ask)</label>
+<input id="da-notes" type="text" placeholder="For example: Aisha — ask about the upper molar">
+<button id="da-add" type="button">Add appointment</button>
+<h2 style="font-size:19px;margin:22px 0 6px">Your appointments</h2>
+<div class="out" id="da-count" aria-live="polite"></div>
+<div id="da-list"></div>
+<h2 style="font-size:19px;margin:22px 0 6px">Pre-visit checklist</h2>
+<label style="display:flex;gap:12px;align-items:flex-start;min-height:72px;padding:12px 0;border-bottom:1px solid #e2e8f0;cursor:pointer"><input type="checkbox" data-item="brush" style="width:28px;height:28px;min-width:28px;margin-top:4px;accent-color:#0b7a4b"><span><strong>Brush and floss before the visit</strong><br><span style="font-weight:400;color:#475569">Arrive with clean teeth so the dentist can see clearly.</span></span></label>
+<label style="display:flex;gap:12px;align-items:flex-start;min-height:72px;padding:12px 0;border-bottom:1px solid #e2e8f0;cursor:pointer"><input type="checkbox" data-item="card" style="width:28px;height:28px;min-width:28px;margin-top:4px;accent-color:#0b7a4b"><span><strong>Bring your dental card or insurance details</strong><br><span style="font-weight:400;color:#475569">The practice may need them before treatment can start.</span></span></label>
+<label style="display:flex;gap:12px;align-items:flex-start;min-height:72px;padding:12px 0;border-bottom:1px solid #e2e8f0;cursor:pointer"><input type="checkbox" data-item="meds" style="width:28px;height:28px;min-width:28px;margin-top:4px;accent-color:#0b7a4b"><span><strong>Write down your list of medicines</strong><br><span style="font-weight:400;color:#475569">Include doses and anything you are allergic to.</span></span></label>
+<label style="display:flex;gap:12px;align-items:flex-start;min-height:72px;padding:12px 0;border-bottom:1px solid #e2e8f0;cursor:pointer"><input type="checkbox" data-item="early" style="width:28px;height:28px;min-width:28px;margin-top:4px;accent-color:#0b7a4b"><span><strong>Plan to arrive 10 minutes early</strong><br><span style="font-weight:400;color:#475569">Forms and check-in take time, and a late arrival can shorten your visit.</span></span></label>
+<label style="display:flex;gap:12px;align-items:flex-start;min-height:72px;padding:12px 0;border-bottom:1px solid #e2e8f0;cursor:pointer"><input type="checkbox" data-item="confirm" style="width:28px;height:28px;min-width:28px;margin-top:4px;accent-color:#0b7a4b"><span><strong>Confirm the appointment the day before</strong><br><span style="font-weight:400;color:#475569">A short call or message confirms the time has not changed.</span></span></label>
+<label style="display:flex;gap:12px;align-items:flex-start;min-height:72px;padding:12px 0;border-bottom:1px solid #e2e8f0;cursor:pointer"><input type="checkbox" data-item="questions" style="width:28px;height:28px;min-width:28px;margin-top:4px;accent-color:#0b7a4b"><span><strong>Bring a list of questions</strong><br><span style="font-weight:400;color:#475569">Write down anything you want to ask, so you do not forget it in the chair.</span></span></label>
+<div class="out" id="da-progress" aria-live="polite"></div>
+<div class="steps" id="da-summary"></div>
+<button id="da-copy" type="button">Copy appointments and checklist</button>
+<button id="da-print" type="button">Print the list</button>
+<button id="da-clearticks" type="button">Clear all ticks</button>
+<button id="da-clear" type="button">Clear all appointments</button>
+
+</div>
+<h2>Why dental appointments get missed</h2>
+<p>Dental appointments are easy to forget because they are booked months ahead and then life gets in the way. The card goes into a drawer, the reminder message arrives while you are busy, and by the time you remember, the date has passed. A missed check-up is not just a wasted slot: the practice loses the time it kept for you, and you lose the chance to catch a small problem while it is still small. A filling that is found early is a short visit; the same tooth left for a year can become a longer, more difficult one.</p>
+<p>The pattern is familiar to every practice: the patients who come regularly are the ones who have a system — a note on the fridge, a phone alarm, a family calendar. The patients who miss appointments are usually not careless; they simply have no system. This tool is that system. It keeps every appointment in one place, counts down the days to the next one, and walks you through the small preparations that make the visit go smoothly.</p>
+<h2>What to prepare before a visit</h2>
+<p>Preparation starts the day before, not in the waiting room. First, brush and floss before you leave home, so the dentist can see your teeth clearly. Second, bring your dental card or insurance details — the practice may need them before treatment can start, and a missing card can delay the whole visit. Third, write down every medicine you take, with doses, and anything you are allergic to; dentists need this information before they treat you, and it is easy to forget a tablet name when you are asked on the spot.</p>
+<p>Fourth, plan to arrive ten minutes early. Forms, check-in and a short wait are part of every visit, and arriving late shortens the time the dentist has for you. Fifth, confirm the appointment the day before with a short call or message — times do change, and a confirmation catches a change before you travel. Sixth, bring a list of questions: anything that hurts, anything that worries you, anything you want explained. Write the questions down, because the moment you sit in the chair is the moment you forget them.</p>
+<h2>How to use this tool</h2>
+<p>Add one appointment at a time using the form at the top: the name of the practice or dentist, the type of visit, the date and the time, and a short note — whose appointment it is, or what you want to ask. The date field starts filled with a week from today; change it to the real date. Tap 'Add appointment' and the visit appears in the list below, sorted by date, with a countdown label — 'Today', 'Tomorrow', or 'In 12 days' — so the next visit is always easy to spot.</p>
+<p>Below the appointments sits the pre-visit checklist. Tick each item as you do it, and the progress line updates to show how many of the six are done. Your ticks are saved in your browser, so they are still there when you come back. 'Copy appointments and checklist' copies everything as plain text, 'Print the list' prints it, 'Clear all ticks' resets the checklist for the next visit, and 'Clear all appointments' removes every appointment. Everything is stored in your browser only, on this device.</p>
+<h2>A worked example</h2>
+<p>A family of three uses the tool for the whole household. The mother books a check-up for the 10th of next month at ten in the morning. The father books a cleaning for the 17th at half past two. The daughter books an orthodontic visit for the 24th at four in the afternoon. When the mother opens the tool on the 9th, the list shows the check-up first with the label 'Tomorrow', the cleaning 'In 8 days', and the orthodontic visit 'In 15 days'. The countdown makes the order obvious at a glance.</p>
+<p>The evening before the check-up, she opens the checklist: she brushes and flosses, puts the dental card in her bag, writes down her medicines, and confirms the appointment by phone. Four of six items are ticked before she goes to bed. The next morning she ticks 'arrive ten minutes early' as she leaves, and 'bring a list of questions' is already ticked — the questions were written the night before. After the visit, she removes the appointment from the list and the next one, the cleaning, moves to the top.</p>
+<h2>Common mistakes</h2>
+<p>The most common mistake is booking an appointment and then never writing it down. Memory is not a system, and a date booked six months ahead will not survive in anyone's head. Write it into the tool the moment you book it, while the card is still in your hand. The second mistake is arriving late. A late arrival shortens your own visit and delays everyone after you — and a practice that has waited for you once may ask you to rebook next time.</p>
+<p>A third mistake is cancelling late or not at all. If you cannot make an appointment, contact the practice as early as you can: an early cancellation can be given to another patient, while a late one is simply wasted. Some practices charge for late cancellations, so check the practice's own policy when you book. A fourth mistake is arriving unprepared — no list of medicines, no questions, no card. The dentist can only work with what you tell them, and a visit spent searching for information is a visit half wasted.</p>
+<h2>After the visit</h2>
+<p>When the visit is over, write down what happened while it is fresh: the date of the next appointment, anything the dentist advised, and any follow-up that is needed. Book the next appointment before you leave the practice if you can — it is far easier to keep a date that is already booked than to remember to book one later. If the dentist suggested a treatment, ask for the details in writing and take time to think about them at home; there is rarely a need to decide on the spot.</p>
+<p>Keep the notes with the appointment record in this tool, using the notes field for the next visit. Over a year or two, the list becomes a small history of your dental care: when you went, what was done, and what was advised. That history is useful when you change practices or when a new dentist asks what has been done before. And remember that this tool is a reminder and a checklist, not a source of medical advice — for anything about your own teeth, see a dentist.</p>
+<h2>Children and nervous patients</h2>
+<p>Children and nervous patients need a little extra preparation, and the checklist works for them too. For a child, explain beforehand what will happen in plain words: the dentist will look at the teeth, count them, and clean them, and it will not hurt. Bring a favourite toy or a book for the waiting room, and let the child ask the dentist a question — children who feel involved are far less frightened. Tell the practice in advance that the patient is a child or is nervous, so the appointment can be given a little more time.</p>
+<p>For an adult who is nervous about dental visits, the same preparation helps: a list of questions written down in advance, a clear idea of what the visit is for, and an agreement with the dentist about what will happen. Many dentists are happy to explain each step as they go, and to stop if the patient raises a hand. Say so when you book, not when you arrive. If fear has kept you away for a long time, say that too — practices deal with it often, and the first visit back is usually a check-up only, with no treatment unless you agree to it. The aim is a visit that feels manageable, so the next one is easier.</p>
+<div class="warn">This page is general information only, not medical advice. It cannot diagnose a problem, recommend a treatment, or tell you what care you need — only a dentist who examines you can do that. If a tooth hurts, if you have swelling, bleeding that will not stop, or an injury to the mouth, contact a dentist promptly. This tool does not send reminders and does not contact the practice: it shows your appointments when you open the page, so set a phone alarm as well if you need one.</div>
+<h2>Questions people ask</h2>
+<div class="faq">
+<h3>Does this tool send me reminders?</h3>
+<p>No. It shows your appointments and a countdown to the next one whenever you open the page, but it cannot send messages or notifications, and it does not contact the practice. If you need a nudge, set an alarm on your phone for the day before the visit as well.</p>
+</div>
+<div class="faq">
+<h3>What should I bring to a dental appointment?</h3>
+<p>Your dental card or insurance details, a written list of the medicines you take with their doses, anything you are allergic to, and a list of questions you want to ask. Arrive ten minutes early so check-in and forms do not eat into your visit.</p>
+</div>
+<div class="faq">
+<h3>How often should I have a check-up?</h3>
+<p>Many dentists suggest a check-up every six to twelve months, but the right interval depends on your own teeth and gums. Ask your dentist what interval suits you, and book the next visit before you leave the practice.</p>
+</div>
+<div class="faq">
+<h3>What if I need to cancel an appointment?</h3>
+<p>Contact the practice as early as you can — an early cancellation can be given to another patient. Some practices charge for late cancellations, so check the practice's own policy when you book, and rebook a new date at the same time if you can.</p>
+</div>
+<div class="faq">
+<h3>Is my appointment information uploaded anywhere?</h3>
+<p>No. Your appointments and your checklist ticks are stored in your browser on this device only, using local storage. Nothing is sent to any server, and there is no account or sign-in. Use the copy or print button if you want to share or keep a copy.</p>
+</div>
+<div class="faq">
+<h3>Can I use this tool for my whole family?</h3>
+<p>Yes. Put the person's name in the notes field for each appointment, so you can tell at a glance whose visit is next. Each appointment keeps its own date, time and type, and the list is sorted by date, so the next visit for anyone in the family sits at the top.</p>
+</div>
+<h2>More free tools on ToolBari</h2>
+<div class="links"><a href="https://toolbari.github.io/tools/orthodontic-appointment-tracker.html">Orthodontic Appointment Tracker</a> · <a href="https://toolbari.github.io/tools/dental-equipment-comparison-portal.html">Dental Equipment Comparison Portal</a> · <a href="https://toolbari.github.io/tools/aircraft-maintenance-record-manager.html">Aircraft Maintenance Record Manager</a></div>
+<footer>© ToolBari — <a href="https://toolbari.github.io/">toolbari.github.io</a></footer>
+</div>
+<!-- TB-MONETAG -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this tool send me reminders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It shows your appointments and a countdown to the next one whenever you open the page, but it cannot send messages or notifications, and it does not contact the practice. If you need a nudge, set an alarm on your phone for the day before the visit as well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I bring to a dental appointment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your dental card or insurance details, a written list of the medicines you take with their doses, anything you are allergic to, and a list of questions you want to ask. Arrive ten minutes early so check-in and forms do not eat into your visit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I have a check-up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many dentists suggest a check-up every six to twelve months, but the right interval depends on your own teeth and gums. Ask your dentist what interval suits you, and book the next visit before you leave the practice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I need to cancel an appointment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Contact the practice as early as you can — an early cancellation can be given to another patient. Some practices charge for late cancellations, so check the practice's own policy when you book, and rebook a new date at the same time if you can."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my appointment information uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your appointments and your checklist ticks are stored in your browser on this device only, using local storage. Nothing is sent to any server, and there is no account or sign-in. Use the copy or print button if you want to share or keep a copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this tool for my whole family?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Put the person's name in the notes field for each appointment, so you can tell at a glance whose visit is next. Each appointment keeps its own date, time and type, and the list is sorted by date, so the next visit for anyone in the family sits at the top."
+      }
+    }
+  ]
+}
+</script>
+<script>
+
+function tbCopyText(btn, text) {
+  var original = btn.textContent;
+  function done() { btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = original; }, 2000); }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+function tbNum(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function tbStr(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+
+
+window.TB = window.TB || {};
+window.TB.CHECK_ITEMS = [
+  { id: "brush", label: "Brush and floss before the visit" },
+  { id: "card", label: "Bring your dental card or insurance details" },
+  { id: "meds", label: "Write down your list of medicines" },
+  { id: "early", label: "Plan to arrive 10 minutes early" },
+  { id: "confirm", label: "Confirm the appointment the day before" },
+  { id: "questions", label: "Bring a list of questions" }
+];
+window.TB.todayStr = function(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+};
+window.TB.daysUntil = function(dateStr, todayStr) {
+  var a = new Date(todayStr + "T00:00:00"), b = new Date(dateStr + "T00:00:00");
+  if (isNaN(a) || isNaN(b)) return 0;
+  return Math.round((b - a) / 86400000);
+};
+window.TB.upcomingLabel = function(days) {
+  if (days === 0) return "Today";
+  if (days === 1) return "Tomorrow";
+  if (days > 1) return "In " + days + " days";
+  return (-days) + " day" + (days === -1 ? "" : "s") + " ago";
+};
+window.TB.sortAppointments = function(appts) {
+  return appts.slice().sort(function(a, b) {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return (a.time || "") < (b.time || "") ? -1 : 1;
+  });
+};
+window.TB.checklistScore = function(checked, total) {
+  if (!total) return 0;
+  return Math.round(checked / total * 100);
+};
+window.TB.checklistSummaryText = function(checkedIds) {
+  var total = window.TB.CHECK_ITEMS.length;
+  var done = window.TB.CHECK_ITEMS.filter(function(it) { return checkedIds.indexOf(it.id) >= 0; });
+  var left = window.TB.CHECK_ITEMS.filter(function(it) { return checkedIds.indexOf(it.id) < 0; });
+  var lines = ["Pre-visit checklist: " + done.length + " of " + total + " done (" + window.TB.checklistScore(done.length, total) + "%)."];
+  if (done.length) { lines.push("Done:"); done.forEach(function(it) { lines.push("- " + it.label); }); }
+  if (left.length) { lines.push("Still to do:"); left.forEach(function(it) { lines.push("- " + it.label); }); }
+  return lines.join("\n");
+};
+window.TB.validAppointment = function(a) {
+  if (!a.date) return false;
+  var d = new Date(a.date + "T00:00:00");
+  return !isNaN(d);
+};
+window.TB.exportText = function(appts, checkedIds, todayStr) {
+  var lines = ["DENTAL APPOINTMENTS", ""];
+  window.TB.sortAppointments(appts).forEach(function(a) {
+    lines.push(a.date + (a.time ? " " + a.time : "") + " — " + a.type + " at " + a.practice +
+      " (" + window.TB.upcomingLabel(window.TB.daysUntil(a.date, todayStr)) + ")");
+    if (a.notes) lines.push("  Notes: " + a.notes);
+  });
+  lines.push("");
+  lines.push(window.TB.checklistSummaryText(checkedIds));
+  return lines.join("\n");
+};
+if (typeof document !== "undefined" && document.getElementById) {
+  var KEY = "tb-dental-v1";
+  var CKEY = "tb-dental-check-v1";
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function loadAppts() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+  function saveAppts(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  function loadChecked() { try { return JSON.parse(localStorage.getItem(CKEY) || "[]"); } catch (e) { return []; } }
+  function saveChecked(ids) { try { localStorage.setItem(CKEY, JSON.stringify(ids)); } catch (e) {} }
+  function today() { return window.TB.todayStr(); }
+  function checkedIds() {
+    var ids = [];
+    document.querySelectorAll('input[type="checkbox"][data-item]').forEach(function(b) {
+      if (b.checked) ids.push(b.getAttribute("data-item"));
+    });
+    return ids;
+  }
+  function renderSummary() {
+    var ids = checkedIds();
+    var total = window.TB.CHECK_ITEMS.length;
+    document.getElementById("da-progress").textContent =
+      "Pre-visit checklist: " + ids.length + " of " + total + " done — " + window.TB.checklistScore(ids.length, total) + "%.";
+    document.getElementById("da-summary").textContent = window.TB.checklistSummaryText(ids);
+    var appts = loadAppts();
+    var next = window.TB.sortAppointments(appts).filter(function(a) { return window.TB.daysUntil(a.date, today()) >= 0; })[0];
+    document.getElementById("da-count").textContent = appts.length + " appointment" + (appts.length === 1 ? "" : "s") + " saved" +
+      (next ? " — next: " + next.type + " on " + next.date + " (" + window.TB.upcomingLabel(window.TB.daysUntil(next.date, today())) + ")." : ".");
+  }
+  function renderList() {
+    var appts = window.TB.sortAppointments(loadAppts());
+    var box = document.getElementById("da-list");
+    if (!appts.length) { box.innerHTML = "<p>No appointments yet. Add your next visit above.</p>"; return; }
+    var html = "";
+    appts.forEach(function(a, i) {
+      var d = window.TB.daysUntil(a.date, today());
+      html += '<div style="border-top:1px solid #e2e8f0;padding:12px 0"><strong>' + esc(a.date) + (a.time ? " " + esc(a.time) : "") + "</strong> — " + esc(a.type) + " at " + esc(a.practice) +
+        " <strong>(" + window.TB.upcomingLabel(d) + ")</strong>";
+      if (a.notes) html += "<br>" + esc(a.notes);
+      html += '<br><button type="button" data-remove="' + i + '" style="width:auto;margin-top:8px;padding:10px 18px;min-height:72px">Remove</button></div>';
+    });
+    box.innerHTML = html;
+  }
+  function renderAll() { renderSummary(); renderList(); }
+  document.getElementById("da-list").addEventListener("click", function(ev) {
+    var btn = ev.target.closest ? ev.target.closest("[data-remove]") : null;
+    if (!btn) return;
+    var all = window.TB.sortAppointments(loadAppts());
+    var target = all[parseInt(btn.getAttribute("data-remove"), 10)];
+    if (!target) return;
+    var raw = loadAppts();
+    var idx = raw.indexOf(target);
+    if (idx >= 0) { raw.splice(idx, 1); saveAppts(raw); renderAll(); }
+  });
+  document.getElementById("da-add").addEventListener("click", function() {
+    var a = { practice: tbStr("da-practice").trim() || "Dental practice", type: tbStr("da-type"),
+              date: tbStr("da-date"), time: tbStr("da-time"), notes: tbStr("da-notes").trim() };
+    if (!window.TB.validAppointment(a)) {
+      document.getElementById("da-count").textContent = "Please pick a date for the appointment.";
+      return;
+    }
+    var appts = loadAppts(); appts.push(a); saveAppts(appts);
+    document.getElementById("da-practice").value = "";
+    document.getElementById("da-notes").value = "";
+    renderAll();
+  });
+  var saved = loadChecked();
+  document.querySelectorAll('input[type="checkbox"][data-item]').forEach(function(b) {
+    if (saved.indexOf(b.getAttribute("data-item")) >= 0) b.checked = true;
+    b.addEventListener("change", function() { saveChecked(checkedIds()); renderSummary(); });
+  });
+  document.getElementById("da-copy").addEventListener("click", function() {
+    tbCopyText(document.getElementById("da-copy"), window.TB.exportText(loadAppts(), checkedIds(), today()));
+  });
+  document.getElementById("da-print").addEventListener("click", function() { window.print(); });
+  document.getElementById("da-clearticks").addEventListener("click", function() {
+    document.querySelectorAll('input[type="checkbox"][data-item]').forEach(function(b) { b.checked = false; });
+    saveChecked([]); renderSummary();
+  });
+  document.getElementById("da-clear").addEventListener("click", function() {
+    if (window.confirm("Delete every appointment in this list? Export a copy first if you want to keep it.")) {
+      saveAppts([]); renderAll();
+    }
+  });
+  document.getElementById("da-date").value = window.TB.todayStr(new Date(Date.now() + 7 * 86400000));
+  renderAll();
+}
+
+</script>
+</body>
+</html>

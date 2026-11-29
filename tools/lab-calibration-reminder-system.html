@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Calibration Reminder System — Track Instruments and Due Dates | ToolBari</title>
+<meta name="description" content="Add lab instruments with calibration due dates and see reminders, overdue flags and a calibration log. Your data stays in your browser only, never on a server.">
+<link rel="canonical" href="https://toolbari.github.io/tools/lab-calibration-reminder-system.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lab Calibration Reminder System — Track Instruments and Due Dates">
+<meta property="og:description" content="Add lab instruments with calibration due dates and see reminders, overdue flags and a calibration log. Your data stays in your browser only, never on a server.">
+<meta property="og:url" content="https://toolbari.github.io/tools/lab-calibration-reminder-system.html">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f6f7fb;color:#1e293b;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.brand{font-weight:800;font-size:15px;letter-spacing:.4px}
+.brand a{text-decoration:none}
+.brand .t{color:#0b7a4b}.brand .b{color:#ff9f2e}
+h1{font-size:28px;line-height:1.3;margin:14px 0 10px}
+.answer{background:#e8f7ef;border:1px solid #bfe6cf;border-radius:12px;padding:14px 16px;font-size:16.5px;margin:14px 0}
+.cta{display:inline-block;background:#0b7a4b;color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;text-decoration:none;margin:10px 0 4px}
+h2{font-size:21px;margin:26px 0 8px}
+ol,ul{margin:8px 0 8px 22px}
+li{margin:5px 0}
+.faq{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin:10px 0}
+.faq h3{font-size:16.5px;margin-bottom:4px}
+.note{font-size:14px;color:#64748b}
+.links a{color:#0b7a4b}
+footer{margin-top:36px;font-size:13.5px;color:#64748b}
+body{background:linear-gradient(160deg,#e0e7ff,#fce7f3 48%,#d1fae5) fixed}
+h1{text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.answer,.faq,.calc{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);box-shadow:0 12px 26px rgba(30,41,59,.12),inset 0 1px 0 #fff;border-color:rgba(255,255,255,.85)}
+.cta{box-shadow:0 10px 20px rgba(11,122,75,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(11,122,75,.3)}
+.calc{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:14px 0}
+.calc label{display:block;font-weight:600;margin:10px 0 4px;font-size:14.5px}
+.calc input,.calc select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff}
+.calc .out{font-size:19px;font-weight:700;margin-top:14px}
+.calc .steps{font-size:15px;color:#334155;margin-top:6px;white-space:pre-line}
+.warn{background:rgba(255,251,235,.9);border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+code{background:#eef2ff;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><a href="https://toolbari.github.io/"><span class="t">Tool</span><span class="b">Bari</span></a></div>
+<h1>Lab Calibration Reminder System</h1>
+<p class="answer">A lab instrument that is out of calibration can quietly produce wrong results, and wrong results can waste weeks of work. This system keeps your instruments in one list with their calibration due dates, shows how many days are left on each one, flags the ones that are overdue, and keeps a log of every calibration. Your data stays in your browser only, and you can copy the list out any time.</p>
+<!-- TB-AD-BLOCK -->
+<div class="calc">
+
+<label for="lc-name">Instrument name</label>
+<input id="lc-name" type="text" placeholder="Example: Balance PB-02" style="min-height:72px">
+<label for="lc-type">Instrument type</label>
+<input id="lc-type" type="text" placeholder="Example: Analytical balance" style="min-height:72px">
+<label for="lc-last">Last calibrated date</label>
+<input id="lc-last" type="date" style="min-height:72px">
+<label for="lc-interval">Calibration interval in months</label>
+<input id="lc-interval" type="number" min="1" max="60" step="1" inputmode="decimal" placeholder="Example: 12" style="min-height:72px">
+<button id="lc-add" style="min-height:72px;width:100%;padding:14px;font-size:17px;font-weight:700;background:#0b7a4b;color:#fff;border:0;border-radius:999px;cursor:pointer;margin-top:12px">Add instrument</button>
+<div class="out" id="lc-summary" aria-live="polite"></div>
+<div id="lc-list"></div>
+<h2 style="font-size:19px;margin:22px 0 6px">Calibration log</h2>
+<div class="steps" id="lc-log"></div>
+<button id="lc-copy" style="min-height:72px;width:100%;padding:14px;font-size:17px;font-weight:700;background:#fff;color:#0b7a4b;border:2px solid #0b7a4b;border-radius:999px;cursor:pointer;margin-top:12px">Copy my instrument list</button>
+<button id="lc-clear" style="min-height:72px;width:100%;padding:14px;font-size:17px;font-weight:700;background:#fff;color:#0b7a4b;border:2px solid #0b7a4b;border-radius:999px;cursor:pointer;margin-top:12px">Clear all instruments</button>
+
+</div>
+
+<h2>What calibration is</h2>
+<p>Calibration is the process of checking a measuring instrument against a known standard and adjusting it, or recording how far off it is, so that its readings can be trusted. A balance is checked against standard weights. A thermometer is checked against a known temperature. A pipette is checked by weighing the water it delivers. A pH meter is checked against buffer solutions of known pH. Without calibration, an instrument can drift slowly away from the truth, and the drift is invisible in day-to-day use, because the instrument still gives a number, and the number still looks reasonable.</p>
+<p>That quiet drift is why calibration matters. A balance that reads half a percent high will make every mass in your experiment half a percent wrong. A thermometer that reads two degrees low will make every temperature-dependent result wrong in the same direction. If the error is the same in every measurement, it may never show up as noise, and the experiment can look clean while being wrong. Calibration catches that. It is not the same as maintenance, which keeps the instrument working, and it is not the same as validation, which checks that a method works. Calibration is specifically about the accuracy of the measurement, and it has a date, an interval, and a record.</p>
+<p>Every instrument has a calibration interval: how often it must be checked. The interval comes from the instrument maker, from the lab's quality rules, or from the standard the lab works to. Common intervals are six months or twelve months, but some instruments need checking every month, and some can go two years. The interval is not a suggestion. Using an instrument after its calibration has expired means the results it produces cannot be trusted, and in a regulated lab it can mean the results cannot be used at all.</p>
+<h2>How to add an instrument</h2>
+<p>Type the name of the instrument as it is labelled in your lab, so anyone can find it. Then type its type, for example analytical balance, thermometer, pipette or pH meter. Then pick the date it was last calibrated, from the sticker on the instrument or from your last calibration record. Then enter the calibration interval in months, as given by the instrument maker or your lab's quality rules. Tap Add instrument, and the instrument appears in the list with its next due date, its days left and its status. The list saves itself in your browser as soon as you add it.</p>
+<p>The next due date is worked out from the last calibrated date plus the interval, using calendar months. A balance last calibrated on 15 March with a twelve-month interval is due on 15 March next year. A thermometer last calibrated on 30 January with a six-month interval is due on 30 July. The list sorts itself so the most urgent instrument is at the top, and each one is marked clearly: overdue if the due date has passed, due soon if it falls within the next 30 days, and in good order if it has longer to run. Thirty days is the warning window in this system, because most labs need a few weeks to arrange a calibration visit.</p>
+<p>When an instrument is calibrated, tap the Mark calibrated button beside it. That sets its last calibrated date to today, works out the new next due date from the interval, and writes an entry in the calibration log with the date. The log keeps every calibration in order, so you can see the history of each instrument at a glance. To remove an instrument you no longer have, tap Remove beside it. To start over, tap Clear all instruments, which removes every instrument and the log from your browser. There is no undo for clearing, so only tap it when you really mean to start again.</p>
+<h2>Reading due dates and flags</h2>
+<p>Days left is counted from today to the next due date, in whole days. An instrument due tomorrow shows 1 day left. An instrument due today shows 0 days left, which means it is due today and should be treated as urgent. An instrument whose due date has passed shows a negative number of days, written as overdue by so many days. The status labels follow from that: overdue means the due date has passed and the instrument should not be used for measurements that matter until it is calibrated. Due soon means the due date falls within the next 30 days, which is the time to book the calibration. In good order means more than 30 days remain.</p>
+<p>Do not rely on the label alone. The status is only as good as the dates you typed. If you mistyped the last calibrated date or the interval, the system will happily tell you that an instrument is fine when it is not. Once a month, check the list against the stickers on the instruments themselves. The sticker on the instrument is the truth. The list is a copy of the truth, and copies can be wrong. If a sticker and the list disagree, trust the sticker and fix the list.</p>
+<h2>The calibration log</h2>
+<p>The log is the memory of the system. Every time you tap Mark calibrated, the log gains an entry with the instrument name and the date. Over time, the log shows the pattern: which instruments are calibrated on time, which ones keep slipping, and whether the intervals are realistic. A lab manager can look at the log and see at a glance whether the calibration programme is working, and an auditor can see that calibrations happened when they were due. That is the point of a log: it is evidence, not just a reminder.</p>
+<p>Keep the log honest. Only tap Mark calibrated when the calibration has actually been done, with a record of what was checked and what the result was. The log on this page records the date, not the result, so keep the full calibration certificate or report with the instrument's papers, and note in the log where the certificate is filed. If a calibration fails, do not tap Mark calibrated. Take the instrument out of service, label it clearly, and follow your lab's procedure for a failed calibration. A failed calibration is information, and hiding it by marking the instrument calibrated is worse than useless.</p>
+<h2>Common mistakes</h2>
+<p>The most common mistake is recording the wrong interval. Intervals are given by the maker or by the lab's quality rules, and they are not the same for every instrument. A balance and a thermometer in the same lab can have different intervals. Check the interval for each instrument, and do not guess. The second mistake is recording the purchase date as the last calibrated date. A new instrument is usually calibrated before it is delivered, but the calibration date is the date on the certificate, not the date on the invoice.</p>
+<p>The third mistake is adding an instrument and never looking at the list again. A reminder system only helps if you check it. Look at the list once a week, and act on the ones marked due soon. The fourth mistake is using an overdue instrument because the work is urgent. An urgent result from an uncalibrated instrument is not a result, it is a guess with a number attached to it, and it can cost more time than waiting for calibration. The fifth mistake is keeping the log on paper that no one can find. The log on this page lives in your browser, and the copy button lets you take it out as plain text whenever you need it.</p>
+<h2>Keeping records audit-ready</h2>
+<p>A calibration record is only useful if it can be shown to someone else. Keep the certificates and reports with the instrument's papers, filed by instrument and by date, and keep the log on this page up to date so it matches the papers. When an auditor asks for the calibration history of an instrument, you should be able to produce the log and the certificates in minutes, not days. Use the Copy my instrument list button to take a plain text copy of the list and the log, and keep it with the lab's quality records.</p>
+<p>Review the whole list once a month. Check the stickers against the list, check the log against the certificates, and check that every instrument in the lab is in the list. An instrument that is not in the list has no reminder, and no reminder means no calibration until someone notices. The review takes minutes, and it is the habit that keeps the system honest.</p>
+
+<div class="warn">This system is a reminder aid, not a replacement for your lab's quality rules. Always follow the instrument maker's instructions and your lab's procedures for calibration, and never use an instrument that is overdue for a measurement that matters. Check the sticker on the instrument itself: if the sticker and this list disagree, trust the sticker and fix the list.</div>
+<h2>Questions people ask</h2>
+<div class="faq">
+<h3>What is calibration?</h3>
+<p>Calibration is checking a measuring instrument against a known standard and adjusting it, or recording how far off it is, so its readings can be trusted. A balance is checked against standard weights, a thermometer against a known temperature, and a pH meter against buffer solutions.</p>
+</div>
+<div class="faq">
+<h3>How often should an instrument be calibrated?</h3>
+<p>As often as the instrument maker or your lab's quality rules say. Common intervals are six or twelve months, but some instruments need monthly checks and some can go two years. Never guess the interval: check the maker's instructions or your lab's quality manual.</p>
+</div>
+<div class="faq">
+<h3>What should I do if an instrument is overdue?</h3>
+<p>Take it out of service for measurements that matter until it is calibrated. An urgent result from an uncalibrated instrument is not a reliable result. Book the calibration, label the instrument clearly, and follow your lab's procedure for overdue instruments.</p>
+</div>
+<div class="faq">
+<h3>Can I use this system for any instrument?</h3>
+<p>Yes, for any instrument with a calibration date and an interval in months: balances, thermometers, pipettes, pH meters, pressure gauges and more. The system only tracks dates and keeps a log; it does not know the calibration method for any particular instrument.</p>
+</div>
+<div class="faq">
+<h3>Where is my data stored?</h3>
+<p>In your browser's local storage, on your own device. It is never sent to a server or shared with anyone. If you clear your browser data, the list and the log will be gone, so copy them out with the copy button if they matter to you.</p>
+</div>
+<div class="faq">
+<h3>Can I export the instrument list and log?</h3>
+<p>Yes. The Copy my instrument list button copies a plain text list of every instrument with its type, last calibrated date, next due date and days left, plus the full calibration log. Paste it into a note or a document and keep it with the lab's quality records.</p>
+</div>
+<h2>More free tools on ToolBari</h2>
+<div class="links"><a href="https://toolbari.github.io/tools/laboratory-consumables-cost-calculator.html">Laboratory Consumables Cost Calculator</a> · <a href="https://toolbari.github.io/tools/professional-license-renewal-tracker.html">Professional License Renewal Tracker</a> · <a href="https://toolbari.github.io/tools/product-lifecycle-assessment-calculator.html">Product Lifecycle Assessment Calculator</a></div>
+<footer>© ToolBari — <a href="https://toolbari.github.io/">toolbari.github.io</a></footer>
+</div>
+<!-- TB-MONETAG -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is calibration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calibration is checking a measuring instrument against a known standard and adjusting it, or recording how far off it is, so its readings can be trusted. A balance is checked against standard weights, a thermometer against a known temperature, and a pH meter against buffer solutions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should an instrument be calibrated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As often as the instrument maker or your lab's quality rules say. Common intervals are six or twelve months, but some instruments need monthly checks and some can go two years. Never guess the interval: check the maker's instructions or your lab's quality manual."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if an instrument is overdue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Take it out of service for measurements that matter until it is calibrated. An urgent result from an uncalibrated instrument is not a reliable result. Book the calibration, label the instrument clearly, and follow your lab's procedure for overdue instruments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this system for any instrument?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for any instrument with a calibration date and an interval in months: balances, thermometers, pipettes, pH meters, pressure gauges and more. The system only tracks dates and keeps a log; it does not know the calibration method for any particular instrument."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my data stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In your browser's local storage, on your own device. It is never sent to a server or shared with anyone. If you clear your browser data, the list and the log will be gone, so copy them out with the copy button if they matter to you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the instrument list and log?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Copy my instrument list button copies a plain text list of every instrument with its type, last calibrated date, next due date and days left, plus the full calibration log. Paste it into a note or a document and keep it with the lab's quality records."
+      }
+    }
+  ]
+}
+</script>
+<script>
+
+function tbCopyText(btn, text) {
+  var original = btn.textContent;
+  function done() { btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = original; }, 2000); }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+function tbNum(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function tbStr(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+
+window.TB = window.TB || {};
+window.TB.addMonthsISO = function(dateISO, months) {
+  var parts = dateISO.split("-");
+  var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10) - 1, d = parseInt(parts[2], 10);
+  var dt = new Date(y, m + months, d);
+  if (dt.getDate() !== d) { dt = new Date(dt.getFullYear(), dt.getMonth(), 0); }
+  return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+};
+window.TB.nextDue = function(lastISO, months) {
+  if (!lastISO || !months) return null;
+  return window.TB.addMonthsISO(lastISO, months);
+};
+window.TB.daysLeft = function(dueISO, todayISO) {
+  var e = new Date(dueISO + "T00:00:00");
+  var t = new Date(todayISO + "T00:00:00");
+  if (isNaN(e.getTime()) || isNaN(t.getTime())) return null;
+  return Math.round((e.getTime() - t.getTime()) / 86400000);
+};
+window.TB.statusFor = function(days) {
+  if (days === null) return "unknown";
+  if (days < 0) return "overdue";
+  if (days <= 30) return "due soon";
+  return "in good order";
+};
+window.TB.sortByDue = function(list) {
+  return list.slice().sort(function(a, b) {
+    var da = window.TB.nextDue(a.last, a.interval) || "9999";
+    var db = window.TB.nextDue(b.last, b.interval) || "9999";
+    if (da < db) return -1;
+    if (da > db) return 1;
+    return 0;
+  });
+};
+window.TB.todayISO = function() {
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+};
+window.TB.listText = function(list, log, todayISO) {
+  var lines = ["My lab instruments:"];
+  if (!list.length) { lines.push("No instruments recorded."); }
+  window.TB.sortByDue(list).forEach(function(it) {
+    var due = window.TB.nextDue(it.last, it.interval);
+    var d = due === null ? null : window.TB.daysLeft(due, todayISO);
+    lines.push("- " + it.name + " (" + it.type + "), last calibrated " + it.last +
+      ", next due " + (due || "unknown") + ", " +
+      (d === null ? "date unknown" : d < 0 ? "overdue by " + (-d) + " days" : d + " days left") + ".");
+  });
+  lines.push("");
+  lines.push("Calibration log:");
+  if (!log.length) { lines.push("No calibrations recorded yet."); }
+  log.forEach(function(e) { lines.push("- " + e.name + " calibrated on " + e.date + "."); });
+  return lines.join("\n");
+};
+if (typeof document !== "undefined" && document.getElementById) {
+  var KEY = "tb-calibration-v1";
+  var LOGKEY = "tb-calibration-log-v1";
+  function loadJSON(k) { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return []; } }
+  function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function renderCal() {
+    var list = window.TB.sortByDue(loadJSON(KEY));
+    var log = loadJSON(LOGKEY);
+    var today = window.TB.todayISO();
+    var box = document.getElementById("lc-list");
+    box.textContent = "";
+    var overdue = 0, soon = 0;
+    list.forEach(function(it) {
+      var due = window.TB.nextDue(it.last, it.interval);
+      var d = due === null ? null : window.TB.daysLeft(due, today);
+      var st = window.TB.statusFor(d);
+      if (st === "overdue") overdue++;
+      if (st === "due soon") soon++;
+      var row = document.createElement("div");
+      row.style.cssText = "border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin:10px 0;background:#fff";
+      var title = document.createElement("div");
+      title.style.fontWeight = "700";
+      title.textContent = it.name + " — " + it.type;
+      var meta = document.createElement("div");
+      meta.textContent = "Last calibrated " + it.last + " — next due " + (due || "unknown") + " — " +
+        (d === null ? "date unknown" : d < 0 ? "Overdue by " + (-d) + " days" : d + " days left") +
+        " (" + st + ")";
+      var cal = document.createElement("button");
+      cal.textContent = "Mark calibrated";
+      cal.style.cssText = "min-height:72px;padding:12px 22px;font-size:16px;font-weight:700;background:#0b7a4b;color:#fff;border:0;border-radius:999px;cursor:pointer;margin-top:10px;margin-right:8px";
+      cal.addEventListener("click", function() {
+        var all = loadJSON(KEY);
+        var lg = loadJSON(LOGKEY);
+        var t = window.TB.todayISO();
+        all.forEach(function(x) { if (x.id === it.id) x.last = t; });
+        lg.push({ name: it.name, date: t });
+        saveJSON(KEY, all); saveJSON(LOGKEY, lg);
+        renderCal();
+      });
+      var del = document.createElement("button");
+      del.textContent = "Remove";
+      del.style.cssText = "min-height:72px;padding:12px 22px;font-size:16px;font-weight:700;background:#fff;color:#b91c1c;border:2px solid #b91c1c;border-radius:999px;cursor:pointer;margin-top:10px";
+      del.addEventListener("click", function() {
+        saveJSON(KEY, loadJSON(KEY).filter(function(x) { return x.id !== it.id; }));
+        renderCal();
+      });
+      row.appendChild(title); row.appendChild(meta); row.appendChild(cal); row.appendChild(del);
+      box.appendChild(row);
+    });
+    var sum = document.getElementById("lc-summary");
+    if (!list.length) { sum.textContent = "No instruments yet. Add your first instrument above."; }
+    else {
+      sum.textContent = list.length + " instrument" + (list.length > 1 ? "s" : "") + " tracked. " +
+        overdue + " overdue, " + soon + " due soon.";
+    }
+    var logBox = document.getElementById("lc-log");
+    if (!log.length) { logBox.textContent = "No calibrations recorded yet."; }
+    else {
+      logBox.textContent = log.slice(-20).map(function(e) { return e.name + " — calibrated " + e.date; }).join("\n");
+    }
+  }
+  document.getElementById("lc-add").addEventListener("click", function() {
+    var name = document.getElementById("lc-name").value.trim();
+    var type = document.getElementById("lc-type").value.trim();
+    var last = document.getElementById("lc-last").value;
+    var interval = Math.round(tbNum("lc-interval"));
+    var sum = document.getElementById("lc-summary");
+    if (!name || !last || !interval) { sum.textContent = "Enter the instrument name, last calibrated date and interval first."; return; }
+    var list = loadJSON(KEY);
+    list.push({ id: Date.now(), name: name, type: type || "Instrument", last: last, interval: interval });
+    saveJSON(KEY, list);
+    document.getElementById("lc-name").value = "";
+    document.getElementById("lc-type").value = "";
+    document.getElementById("lc-last").value = "";
+    document.getElementById("lc-interval").value = "";
+    renderCal();
+  });
+  document.getElementById("lc-copy").addEventListener("click", function() {
+    tbCopyText(document.getElementById("lc-copy"), window.TB.listText(loadJSON(KEY), loadJSON(LOGKEY), window.TB.todayISO()));
+  });
+  document.getElementById("lc-clear").addEventListener("click", function() {
+    saveJSON(KEY, []); saveJSON(LOGKEY, []);
+    renderCal();
+  });
+  renderCal();
+}
+
+</script>
+</body>
+</html>

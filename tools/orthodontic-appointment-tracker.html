@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orthodontic Appointment Tracker — Track Visits and Adjustments | ToolBari</title>
+<meta name="description" content="Track orthodontic visits, adjustment dates and your next-appointment countdown in your browser. Add visits, tick the care checklist and copy your list.">
+<link rel="canonical" href="https://toolbari.github.io/tools/orthodontic-appointment-tracker.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Orthodontic Appointment Tracker — Track Visits and Adjustments">
+<meta property="og:description" content="Track orthodontic visits, adjustment dates and your next-appointment countdown in your browser. Add visits, tick the care checklist and copy your list.">
+<meta property="og:url" content="https://toolbari.github.io/tools/orthodontic-appointment-tracker.html">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f6f7fb;color:#1e293b;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.brand{font-weight:800;font-size:15px;letter-spacing:.4px}
+.brand a{text-decoration:none}
+.brand .t{color:#0b7a4b}.brand .b{color:#ff9f2e}
+h1{font-size:28px;line-height:1.3;margin:14px 0 10px}
+.answer{background:#e8f7ef;border:1px solid #bfe6cf;border-radius:12px;padding:14px 16px;font-size:16.5px;margin:14px 0}
+.cta{display:inline-block;background:#0b7a4b;color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;text-decoration:none;margin:10px 0 4px}
+h2{font-size:21px;margin:26px 0 8px}
+ol,ul{margin:8px 0 8px 22px}
+li{margin:5px 0}
+.faq{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin:10px 0}
+.faq h3{font-size:16.5px;margin-bottom:4px}
+.note{font-size:14px;color:#64748b}
+.links a{color:#0b7a4b}
+footer{margin-top:36px;font-size:13.5px;color:#64748b}
+body{background:linear-gradient(160deg,#e0e7ff,#fce7f3 48%,#d1fae5) fixed}
+h1{text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.answer,.faq,.calc{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);box-shadow:0 12px 26px rgba(30,41,59,.12),inset 0 1px 0 #fff;border-color:rgba(255,255,255,.85)}
+.cta{box-shadow:0 10px 20px rgba(11,122,75,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(11,122,75,.3)}
+.calc{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:14px 0}
+.calc label{display:block;font-weight:600;margin:10px 0 4px;font-size:14.5px}
+.calc input,.calc select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff}
+.calc .out{font-size:19px;font-weight:700;margin-top:14px}
+.calc .steps{font-size:15px;color:#334155;margin-top:6px;white-space:pre-line}
+.warn{background:rgba(255,251,235,.9);border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+code{background:#eef2ff;padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><a href="https://toolbari.github.io/"><span class="t">Tool</span><span class="b">Bari</span></a></div>
+<h1>Orthodontic Appointment Tracker</h1>
+<p class="answer">Orthodontic treatment runs on a calendar of visits, and it is easy to lose track of the next adjustment, the last check-up or the care routine in between. This tracker keeps your visits in one list, counts down the days to your next appointment, and gives you a daily care checklist to tick off. Everything stays in your browser, on your own device, and you can copy the list out any time.</p>
+<!-- TB-AD-BLOCK -->
+<div class="calc">
+
+
+<label for="ot-date">Visit date</label>
+<input id="ot-date" type="date" style="min-height:72px">
+<label for="ot-type">Visit type</label>
+<select id="ot-type" style="min-height:72px">
+<option value="Adjustment">Adjustment</option>
+<option value="Check-up">Check-up</option>
+<option value="Fitting">Fitting</option>
+<option value="Repair">Repair</option>
+<option value="Review">Review</option>
+</select>
+<label for="ot-note">Note (optional)</label>
+<input id="ot-note" type="text" placeholder="Example: elastics changed, wire tightened" style="min-height:72px">
+<button id="ot-add" style="min-height:72px;width:100%;padding:14px;font-size:17px;font-weight:700;background:#0b7a4b;color:#fff;border:0;border-radius:999px;cursor:pointer;margin-top:12px">Add visit</button>
+<div class="out" id="ot-countdown" aria-live="polite"></div>
+<div id="ot-list"></div>
+<button id="ot-copy" style="min-height:72px;width:100%;padding:14px;font-size:17px;font-weight:700;background:#fff;color:#0b7a4b;border:2px solid #0b7a4b;border-radius:999px;cursor:pointer;margin-top:12px">Copy my visit list</button>
+<button id="ot-clear-visits" style="min-height:72px;width:100%;padding:14px;font-size:17px;font-weight:700;background:#fff;color:#0b7a4b;border:2px solid #0b7a4b;border-radius:999px;cursor:pointer;margin-top:12px">Clear all visits</button>
+<h2 style="font-size:19px;margin:20px 0 4px">Daily care checklist</h2>
+<div id="ot-care"></div>
+<div class="out" id="ot-progress" aria-live="polite"></div>
+<button id="ot-clear-ticks" style="min-height:72px;width:100%;padding:14px;font-size:17px;font-weight:700;background:#fff;color:#0b7a4b;border:2px solid #0b7a4b;border-radius:999px;cursor:pointer;margin-top:12px">Clear all ticks</button>
+
+
+</div>
+
+<h2>What the tracker does</h2>
+<p>Orthodontic treatment is a long project. Braces or aligners stay on for months or years, and the work happens in small steps: an adjustment here, a check-up there, a repair when a bracket comes loose, a fitting when a new set of aligners arrives. Between visits there is a daily routine to keep up, and the whole treatment only works if the routine is followed and the visits are kept. Most people remember the last visit clearly and forget the next one until the reminder arrives, and by then the gap may already be longer than it should be.</p>
+<p>This tracker puts the whole treatment on one page. You record each visit with its date, its type and a short note, and the tracker sorts the list so the next visit is always at the top. A countdown shows how many days remain until that visit, so you can see at a glance whether it is tomorrow, next week or next month. Under the visit list sits a daily care checklist with the habits that matter most during treatment, and a progress line shows how many of them you have ticked today. Nothing is uploaded anywhere. The list lives in your browser, on your own device, and only you can see it.</p>
+<p>The tracker is an organiser, not a medical device. It does not diagnose anything, it does not tell you what treatment you need, and it cannot replace the orthodontist who is treating you. What it does is make the dates and the daily routine visible, so nothing slips past unnoticed. Check the list once a week, or once a day while the routine is still new, and act on the visit at the top.</p>
+<h2>How to add a visit</h2>
+<p>Pick the visit date from the date field. On a phone this opens your phone's date picker; on a desktop you can type the date or pick it from the calendar. Then choose the visit type: adjustment for a routine tightening, check-up for a general review, repair when something has broken or come loose, fitting when new aligners or a new appliance are being fitted, and review when the orthodontist wants to look at progress without making a change. Add a short note if it helps, for example that the elastics were changed or a wire was tightened, then tap Add visit. The visit appears in the list at once, sorted by date, and it is saved in your browser straight away.</p>
+<p>To remove a visit, tap the Remove button beside it. The list saves again straight away. To start over, tap Clear all visits, which removes every visit from the list and from your browser. There is no undo for clearing, so only tap it when you really mean to start again. To take your list with you, tap Copy my visit list, which copies a plain text summary of every visit, its type, its date and its note. You can paste that into a note, a message or a document, and keep it wherever you like, or show it to your orthodontist at the next visit.</p>
+<p>Record visits as soon as they are booked, not after they happen. A visit booked today for six weeks away is easy to forget, and the countdown only helps if the date is in the list. When you leave the clinic, add the next appointment before you leave the building if you can. That one habit keeps the list true, and a true list is the whole point of the tool.</p>
+<h2>Reading the countdown</h2>
+<p>The countdown counts whole days from today to your next visit. A visit tomorrow shows 1 day left. A visit today shows 0 days left, which means it is today and should be treated as urgent. A visit whose date has passed is shown as overdue by so many days, so you can see at a glance that it needs rebooking. The tracker always picks the nearest visit dated today or later, so the countdown always points at the visit that matters most.</p>
+<p>Here is a worked example. Suppose today is 20 May and your next adjustment is booked for 12 June. May has 31 days, so there are 11 days left in May after the 20th, plus 12 days of June, which makes 23 days in total. The countdown will show 23 days left. If the same visit were booked for 20 May itself, it would show 0 days left, and if it were booked for 18 May, it would show as overdue by 2 days. The arithmetic is simple, and the page shows the working every time, so you can check it yourself.</p>
+<p>Do not rely on the countdown alone. It is only as good as the date you typed, so if you mistyped a month, the tracker will happily tell you that a visit is weeks away when it is tomorrow. Once a month, sit down with the appointment card or message from the clinic and check every date in the list against it. That one check is worth more than any countdown the page can show. And if a visit is overdue, call the clinic and rebook rather than waiting for the next reminder.</p>
+<h2>The daily care checklist</h2>
+<p>Braces and aligners need daily care, and the care matters as much as the visits. The checklist on this page covers six habits: brush after every meal, floss once a day, wear elastics exactly as told, keep aligners or a retainer clean, avoid hard and sticky foods, and rinse after sugary drinks. Tick each one as you do it, and the progress line shows how many of the six are done, for example 4 of 6 done, which is 67 percent. The ticks reset when you tap Clear all ticks, so you can start each day fresh.</p>
+<p>The checklist is a reminder, not a medical instruction. Your orthodontist may have told you something different, for example a different flossing routine or a different rule about elastics, and their advice always wins over this page. The six items here are the common starting points that most orthodontic patients hear, written in general terms. If anything on the list conflicts with what your orthodontist told you, follow your orthodontist and ignore the list.</p>
+<p>Ticking the boxes is honest only if you actually did the thing. A checklist that is ticked without doing the work is worse than no checklist, because it tells you that you are on track when you are not. If you missed a habit, leave it unticked and do it next time. The progress line is there to help you see the pattern across the week, not to give you a perfect score. Four out of six every day is better than six out of six on paper and three out of six in real life.</p>
+<h2>Common mistakes</h2>
+<p>The most common mistake is recording the wrong date. Appointment cards often show the day of the week and the date together, and it is easy to type the day instead of the date, or to mix up the month and the day. Check the date twice before you tap Add visit. The second mistake is adding visits and never looking at the list again. A tracker only helps if you check it, so put a weekly reminder in your calendar to open the list and look at the top item.</p>
+<p>The third mistake is treating the checklist as a substitute for the orthodontist. No page can tell you whether your teeth are moving as planned, whether a bracket is safe to leave, or whether pain after an adjustment is normal. If something hurts more than expected, if a wire is poking, or if a bracket has come loose, call the clinic. This page is information only, and it is never medical advice. The fourth mistake is skipping the routine when life gets busy. A missed day of care is not a disaster, but a missed week is, because plaque builds up fast around brackets and aligners. Keep the routine short and daily rather than long and occasional.</p>
+<p>The fifth mistake is keeping the list only in your head. Memory is a poor calendar, especially over months of treatment. Write the next visit down the moment it is booked, and keep the note with you. The tracker is free, it takes seconds to use, and it is far more reliable than remembering.</p>
+<h2>Your data stays on your device</h2>
+<p>Everything you type into this tracker is saved in your browser's local storage, which is a small store on your own device. It is never sent to a server, never shared, and never seen by anyone else. If you clear your browser data, the list will be gone, so keep a copy of the list somewhere safe, using the Copy my visit list button, if the visits matter to you. If you use a different browser or a different phone, the list will not follow you, because it lives in the browser where you typed it, not in an account. That is a deliberate choice: there is no account, no signup and no upload, so there is nothing to leak and nothing to lose to a data breach.</p>
+<p>This also means the tracker cannot remind you by message or notification. It can only show you the dates when you open the page. If you want a nudge, set a weekly reminder in your own calendar to open the tracker and check the list. The tracker and your calendar together make a simple system that costs nothing and depends on no one. The tracker never asks for your name, your address or any health detail beyond the visit dates and notes you choose to type, and you should not type anything sensitive into it.</p>
+
+<div class="warn">This tracker is information only, never medical advice. It does not diagnose, treat or replace your orthodontist. If something hurts, if a wire is poking, or if a bracket has come loose, contact your orthodontist. Always follow your orthodontist's instructions over anything on this page, and see a dentist if you have any concern about your teeth or gums.</div>
+<h2>Questions people ask</h2>
+<div class="faq">
+<h3>What counts as a visit for this tracker?</h3>
+<p>Any orthodontic appointment: an adjustment, a check-up, a repair, a fitting or a review. If it has a date and it is part of your treatment, it belongs in the list, with its type and a short note so you remember what happened.</p>
+</div>
+<div class="faq">
+<h3>What should I do if I miss an appointment?</h3>
+<p>Call the clinic and rebook as soon as you can, and update the tracker with the new date. Do not wait for the next reminder. A missed adjustment can slow treatment down, so the sooner you rebook, the better.</p>
+</div>
+<div class="faq">
+<h3>Does the tracker send me reminders?</h3>
+<p>No. The tracker has no account, no messaging and no notifications, because it never uploads your data anywhere. Set a weekly reminder in your own calendar to open the tracker and check the list. That is the simplest reliable system.</p>
+</div>
+<div class="faq">
+<h3>Can I track elastics and aligners here?</h3>
+<p>Yes. The care checklist covers wearing elastics as told and keeping aligners or a retainer clean, and you can add a note to any visit about elastics or aligners. Use the note field for anything your orthodontist asked you to remember.</p>
+</div>
+<div class="faq">
+<h3>Where is my data stored?</h3>
+<p>In your browser's local storage, on your own device. It is never sent to a server or shared with anyone. If you clear your browser data, the list will be gone, so copy the list out with the copy button if the visits matter to you.</p>
+</div>
+<div class="faq">
+<h3>Can I share the list with my orthodontist?</h3>
+<p>Yes. The Copy my visit list button copies a plain text summary of every visit, its type, its date and its note. Paste it into a message or a note and show it at your next visit. It is your own list, so you can share it with whoever you choose.</p>
+</div>
+<h2>More free tools on ToolBari</h2>
+<div class="links"><a href="https://toolbari.github.io/tools/dental-appointment-reminder-tool.html">Dental Appointment Reminder Tool</a> · <a href="https://toolbari.github.io/tools/dental-equipment-comparison-portal.html">Dental Equipment Comparison Portal</a> · <a href="https://toolbari.github.io/tools/aircraft-maintenance-record-manager.html">Aircraft Maintenance Record Manager</a></div>
+<footer>© ToolBari — <a href="https://toolbari.github.io/">toolbari.github.io</a></footer>
+</div>
+<!-- TB-MONETAG -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a visit for this tracker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any orthodontic appointment: an adjustment, a check-up, a repair, a fitting or a review. If it has a date and it is part of your treatment, it belongs in the list, with its type and a short note so you remember what happened."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if I miss an appointment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call the clinic and rebook as soon as you can, and update the tracker with the new date. Do not wait for the next reminder. A missed adjustment can slow treatment down, so the sooner you rebook, the better."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the tracker send me reminders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The tracker has no account, no messaging and no notifications, because it never uploads your data anywhere. Set a weekly reminder in your own calendar to open the tracker and check the list. That is the simplest reliable system."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I track elastics and aligners here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The care checklist covers wearing elastics as told and keeping aligners or a retainer clean, and you can add a note to any visit about elastics or aligners. Use the note field for anything your orthodontist asked you to remember."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my data stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In your browser's local storage, on your own device. It is never sent to a server or shared with anyone. If you clear your browser data, the list will be gone, so copy the list out with the copy button if the visits matter to you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share the list with my orthodontist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Copy my visit list button copies a plain text summary of every visit, its type, its date and its note. Paste it into a message or a note and show it at your next visit. It is your own list, so you can share it with whoever you choose."
+      }
+    }
+  ]
+}
+</script>
+<script>
+function tbCopyText(btn, text) {
+  var original = btn.textContent;
+  function done() { btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = original; }, 2000); }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+function tbNum(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function tbStr(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+
+window.TB = window.TB || {};
+window.TB.daysUntil = function(dateISO, todayISO) {
+  var d = new Date(dateISO + "T00:00:00");
+  var t = new Date(todayISO + "T00:00:00");
+  if (isNaN(d.getTime()) || isNaN(t.getTime())) return null;
+  return Math.round((d.getTime() - t.getTime()) / 86400000);
+};
+window.TB.todayISO = function() {
+  var n = new Date();
+  return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+};
+window.TB.sortVisits = function(list) {
+  return list.slice().sort(function(a, b) {
+    if (a.date < b.date) return -1;
+    if (a.date > b.date) return 1;
+    return 0;
+  });
+};
+window.TB.nextVisit = function(list, todayISO) {
+  var upcoming = window.TB.sortVisits(list).filter(function(v) { return v.date >= todayISO; });
+  return upcoming.length ? upcoming[0] : null;
+};
+window.TB.checklistProgress = function(checked, total) {
+  if (!total) return { done: 0, total: 0, pct: 0 };
+  return { done: checked, total: total, pct: Math.round(checked * 100 / total) };
+};
+window.TB.visitText = function(list, todayISO) {
+  if (!list.length) return "No visits recorded yet.";
+  var lines = ["My orthodontic visits:"];
+  window.TB.sortVisits(list).forEach(function(v) {
+    var d = window.TB.daysUntil(v.date, todayISO);
+    var when = d === null ? "date unknown" : d < 0 ? "overdue by " + (-d) + " days" : d === 0 ? "today" : "in " + d + " days";
+    lines.push("- " + v.date + " (" + v.type + ") — " + when + (v.note ? " — " + v.note : ""));
+  });
+  return lines.join("\n");
+};
+if (typeof document !== "undefined" && document.getElementById) {
+  var KEY = "tb-ortho-v1";
+  var CARE_KEY = "tb-ortho-care-v1";
+  var CARE = ["Brush after every meal", "Floss once a day", "Wear elastics exactly as told", "Keep aligners or a retainer clean", "Avoid hard and sticky foods", "Rinse after sugary drinks"];
+  function loadVisits() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+  function saveVisits(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function loadCare() { try { return JSON.parse(localStorage.getItem(CARE_KEY) || "[]"); } catch (e) { return []; } }
+  function saveCare(checked) { try { localStorage.setItem(CARE_KEY, JSON.stringify(checked)); } catch (e) {} }
+  function renderSummary() {
+    var checked = loadCare();
+    var p = window.TB.checklistProgress(checked.length, CARE.length);
+    document.getElementById("ot-progress").textContent = p.done + " of " + p.total + " care habits done (" + p.pct + " percent).";
+  }
+  function renderVisits() {
+    var list = window.TB.sortVisits(loadVisits());
+    var today = window.TB.todayISO();
+    var box = document.getElementById("ot-list");
+    box.textContent = "";
+    list.forEach(function(v) {
+      var d = window.TB.daysUntil(v.date, today);
+      var row = document.createElement("div");
+      row.style.cssText = "border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin:10px 0;background:#fff";
+      var t = document.createElement("div");
+      t.style.fontWeight = "700";
+      t.textContent = v.date + " — " + v.type;
+      var m = document.createElement("div");
+      m.textContent = (d === null ? "date unknown" : d < 0 ? "Overdue by " + (-d) + " days" : d === 0 ? "Today" : "In " + d + " days") + (v.note ? " — " + v.note : "");
+      var del = document.createElement("button");
+      del.textContent = "Remove";
+      del.style.cssText = "min-height:72px;padding:12px 22px;font-size:16px;font-weight:700;background:#fff;color:#b91c1c;border:2px solid #b91c1c;border-radius:999px;cursor:pointer;margin-top:10px";
+      del.addEventListener("click", function() {
+        saveVisits(loadVisits().filter(function(x) { return x.id !== v.id; }));
+        renderVisits();
+      });
+      row.appendChild(t); row.appendChild(m); row.appendChild(del);
+      box.appendChild(row);
+    });
+    var next = window.TB.nextVisit(list, today);
+    var cd = document.getElementById("ot-countdown");
+    if (!list.length) { cd.textContent = "No visits yet. Add your first visit above."; }
+    else if (!next) { cd.textContent = "All recorded visits are in the past. Add your next appointment."; }
+    else {
+      var d = window.TB.daysUntil(next.date, today);
+      cd.textContent = "Next visit: " + next.date + " (" + next.type + ") — " + (d === 0 ? "today" : "in " + d + " days") + ".";
+    }
+  }
+  (function buildCare() {
+    var box = document.getElementById("ot-care");
+    var checked = loadCare();
+    CARE.forEach(function(item, i) {
+      var lab = document.createElement("label");
+      lab.style.cssText = "display:flex;align-items:center;gap:12px;min-height:72px;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin:10px 0;background:#fff;cursor:pointer";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = checked.indexOf(i) >= 0;
+      cb.addEventListener("change", function() {
+        var cur = loadCare();
+        if (cb.checked) { if (cur.indexOf(i) < 0) cur.push(i); }
+        else { cur = cur.filter(function(x) { return x !== i; }); }
+        saveCare(cur);
+        renderSummary();
+      });
+      var sp = document.createElement("span");
+      sp.textContent = item;
+      lab.appendChild(cb); lab.appendChild(sp);
+      box.appendChild(lab);
+    });
+  })();
+  document.getElementById("ot-add").addEventListener("click", function() {
+    var date = document.getElementById("ot-date").value;
+    var type = document.getElementById("ot-type").value;
+    var note = document.getElementById("ot-note").value.trim();
+    var cd = document.getElementById("ot-countdown");
+    if (!date) { cd.textContent = "Pick the visit date first."; return; }
+    var list = loadVisits();
+    list.push({ id: Date.now(), date: date, type: type, note: note });
+    saveVisits(list);
+    document.getElementById("ot-date").value = "";
+    document.getElementById("ot-note").value = "";
+    renderVisits();
+  });
+  document.getElementById("ot-copy").addEventListener("click", function() {
+    tbCopyText(document.getElementById("ot-copy"), window.TB.visitText(loadVisits(), window.TB.todayISO()));
+  });
+  document.getElementById("ot-clear-visits").addEventListener("click", function() {
+    saveVisits([]);
+    renderVisits();
+  });
+  document.getElementById("ot-clear-ticks").addEventListener("click", function() {
+    saveCare([]);
+    var box = document.getElementById("ot-care");
+    var boxes = box.querySelectorAll("input[type=checkbox]");
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+    renderSummary();
+  });
+  renderVisits();
+  renderSummary();
+}
+
+</script>
+</body>
+</html>
